@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { JsonLd } from '@/components/JsonLd';
+import { NoteBody } from '@/components/NoteBody';
 import { Container } from '@/components/Page';
 import { TextLink } from '@/components/TextLink';
-import { NOTES } from '@/content/notes';
+import { NOTES, readingMinutes } from '@/content/notes';
 import { formatMonth } from '@/lib/dates';
 import { noteSchema, pageMetadata } from '@/lib/seo';
 
@@ -37,11 +38,11 @@ export default function NotePage({ params }: Props) {
       <article>
         <h1 className="mb-4 text-4xl md:text-5xl text-balance">{note.title}</h1>
         <p className="mb-10 text-muted">
-          <time dateTime={note.date}>{formatMonth(note.date)}</time>, on {note.tags.join(' and ')}
+          <time dateTime={note.date}>{formatMonth(note.date)}</time>
+          {note.updated && <>, expanded <time dateTime={note.updated}>{formatMonth(note.updated)}</time></>}
+          , {readingMinutes(note)} min read
         </p>
-        <div className="space-y-6 text-lg leading-[1.75]">
-          {note.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-        </div>
+        <NoteBody sections={note.sections} references={note.references} />
 
         <h2 className="mb-2 mt-14 text-xl">If you want more</h2>
         {note.linksNote && <p className="mb-3">{note.linksNote}</p>}

@@ -3,7 +3,7 @@ export const SITE = {
   name: 'Aadarsh Gupta',
   title: 'Aadarsh Gupta, Founding AI Engineer at Neatlogs',
   description:
-    'Founding AI engineer at Neatlogs in Bangalore, building tools that find where AI agents go wrong. Before that: Thena, Medtronic and sleep EEG at IIT Delhi.',
+    'Founding AI engineer at Neatlogs in Bangalore, building tools that find where AI agents go wrong. Previously built customer support agents at Thena. IIT Delhi.',
 };
 
 export const PROFILE = {

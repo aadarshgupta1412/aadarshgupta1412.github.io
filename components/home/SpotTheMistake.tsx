@@ -22,7 +22,7 @@ export function SpotTheMistake() {
   return (
     <div className="rounded-lg bg-surface p-5 sm:p-7">
       <h3 className="mb-1 text-xl">Your turn: find the mistake</h3>
-      <p className="mb-5 text-sm">
+      <p className="mb-5">
         A customer wrote “{REQUEST}” Click the step that broke it.
       </p>
 

@@ -25,8 +25,8 @@ const MOUNTAINS = ridge({
 });
 
 const STRETCHES = [
+  { path: AGENT, label: 'an AI agent making a mistake', href: '/blog/quiet-failures/', mistake: true },
   { path: SLEEP, label: 'someone falling asleep', href: '/blog/reading-sleep/' },
-  { path: AGENT, label: 'an AI agent making a mistake', href: '/projects/', mistake: true },
   { path: MOUNTAINS, label: 'a ridge worth the walk', href: '/photography/' },
 ];
 

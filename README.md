@@ -14,7 +14,8 @@ Pushing to `main` deploys.
 
 | To change | Edit |
 | --- | --- |
-| Projects, notes, jobs, photos, links | `content/` |
+| Projects, jobs, photos, links | `content/` |
+| Notes | one file each in `content/notes/`, listed in its `index.ts` |
 | Titles, descriptions, structured data | `lib/seo.ts` and each page's `metadata` |
 | Colours and shared styles | `app/globals.css` |
 | The bird | `components/bird/` and `app/bird.css` |

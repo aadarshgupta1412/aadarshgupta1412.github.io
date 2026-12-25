@@ -18,7 +18,7 @@ export default function ContactPage() {
       title="Say hello"
       intro="I’m in Bangalore, and email is the best way to reach me. Tell me about an agent that misbehaved, a question about the sleep work, or a trail I should walk."
     >
-      <p className="mb-14 break-words font-display text-2xl font-bold sm:text-4xl">
+      <p className="mb-14 break-words text-2xl font-bold sm:text-4xl">
         <EmailLink className="text-link" />
       </p>
       <h2 className="mb-4 text-xl">Elsewhere</h2>

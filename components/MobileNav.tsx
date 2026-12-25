@@ -32,7 +32,7 @@ export function MobileNav() {
   return (
     <header className="lg:hidden">
       <div className="fixed inset-x-0 top-0 z-50 flex h-14 items-center justify-between border-b border-hairline bg-paper pl-5 pr-2">
-        <TextLink href="/" plain className="font-display text-lg font-bold tracking-tight text-ink">
+        <TextLink href="/" plain className="text-lg font-bold tracking-tight text-ink">
           {SITE.name}
         </TextLink>
         <div className="flex items-center">
@@ -60,7 +60,7 @@ export function MobileNav() {
                 href={href}
                 plain
                 aria-current={isCurrentPage(pathname, href) ? 'page' : undefined}
-                className="nav-link block py-2 font-display text-3xl font-bold"
+                className="nav-link block py-2 text-3xl font-bold"
               >
                 {label}
               </TextLink>

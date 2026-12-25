@@ -16,7 +16,7 @@ const STOPS: Record<string, { tool: Tool; lines: string[] }> = {
   projects: { tool: 'magnifier', lines: ['Following the evidence.', 'It’s always the step before the error.'] },
   about: { tool: 'map', lines: ['How did we get here?', 'Delhi first, then south.'] },
   vitae: { tool: 'map', lines: ['The long version.', 'There’s a PDF, if you’re in a hurry.'] },
-  blog: { tool: 'book', lines: ['Just one more page.', 'They’re short. I checked.'] },
+  blog: { tool: 'book', lines: ['Just one more page.', 'I checked the references. Mostly for crumbs.'] },
   photography: { tool: 'camera', lines: ['Nice light.', 'The goat walked in by itself.'] },
   contact: { tool: 'letter', lines: ['I can carry a letter.', 'He does read these.'] },
 };
