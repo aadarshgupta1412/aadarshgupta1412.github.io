@@ -35,6 +35,7 @@ export function Footer() {
           <p>
             {SITE.name}, {new Date().getFullYear()}. Bangalore, mostly.
           </p>
+          <p className="sm:order-last sm:w-full">I use Google Analytics to see which pages get read.</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             <li><EmailLink className="text-link" /></li>
             {SOCIAL_LINKS.map(({ name, url }) => (
