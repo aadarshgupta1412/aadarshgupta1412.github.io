@@ -20,6 +20,7 @@ Pushing to `main` deploys.
 | Colours and shared styles | `app/globals.css` |
 | The bird | `components/bird/` and `app/bird.css` |
 | CV | `public/resume.pdf` |
+| What Google Analytics records | `components/Analytics.tsx` and `lib/analytics.ts` |
 
 **Adding a photo:** put a JPG in `public/images/photography/`, run `pnpm images`, then add it to `content/photos.ts`. Keep the original in `assets/`.
 

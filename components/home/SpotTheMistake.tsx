@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { track } from '@/lib/analytics';
 
 const REQUEST = 'Cancel my March order please. Keep the April one.';
 
@@ -19,6 +20,11 @@ export function SpotTheMistake() {
   const [picked, setPicked] = useState<number>();
   const solved = picked === MISTAKE;
 
+  function pick(index: number) {
+    setPicked(index);
+    if (index === MISTAKE && !solved) track('puzzle_solved');
+  }
+
   return (
     <div className="rounded-lg bg-surface p-5 sm:p-7">
       <h3 className="mb-1 text-xl">Your turn: find the mistake</h3>
@@ -31,7 +37,7 @@ export function SpotTheMistake() {
           <li key={did}>
             <button
               type="button"
-              onClick={() => setPicked(index)}
+              onClick={() => pick(index)}
               aria-pressed={picked === index}
               className="agent-step"
               data-mistake={(solved && index === MISTAKE) || undefined}

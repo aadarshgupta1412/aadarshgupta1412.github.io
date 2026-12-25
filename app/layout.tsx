@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Figtree, Kalam } from 'next/font/google';
+import { Analytics } from '@/components/Analytics';
 import { TrailBird } from '@/components/bird/TrailBird';
 import { Footer } from '@/components/Footer';
 import { MobileNav } from '@/components/MobileNav';
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="content">{children}</main>
         </div>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
