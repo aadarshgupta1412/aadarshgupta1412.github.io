@@ -2,474 +2,240 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-
-  html {
-    scroll-behavior: auto;
-  }
-}
-
+/*
+ * Colours come from two photos in the gallery: the green river and pale silt of
+ * Devprayag by day, the blue-black sky and lit village of Kuari Pass by night.
+ */
 @layer base {
   :root {
-    --white: oklch(100% 0 0);
-    --black: oklch(0% 0 0);
-    --background: oklch(94.8% 0.018 78);
-    --background-light: oklch(97.2% 0.012 78);
-    --primary: oklch(28% 0.045 205);
-    --accent: oklch(44% 0.11 198);
-    --error: oklch(63.17% 0.259 25.41);
-    --text: oklch(22% 0.02 240);
-    --text-title: color-mix(in lab, var(--text) 94%, transparent);
-    --text-body: color-mix(in lab, var(--text) 74%, transparent);
-    --text-light: color-mix(in lab, var(--text) 54%, transparent);
-    --surface: var(--background-light);
-    --border: oklch(28% 0.04 205 / 0.12);
-    --duration-xs: 200ms;
-    --duration-s: 300ms;
-    --duration-m: 400ms;
-    --duration-l: 600ms;
-    --bezier: cubic-bezier(0.4, 0, 0.2, 1);
-    --atmosphere-scroll: 0;
-    --atmosphere-grain: 0.04;
-    --atmosphere-base: 0.9;
-    --atmosphere-span: 0.32;
-    --atmosphere-wash-a: 48%;
-    --atmosphere-wash-b: 22%;
-    --atmosphere-wash-warm: oklch(78% 0.07 72);
+    color-scheme: light;
+    --paper: #f1f4ee;
+    --surface: #fbfcf9;
+    --ink: #1b2c31;
+    --body: #40535a;
+    --muted: #5b6c72;
+    --river: #0c6666;
+    --marigold: #dd8a1c;
+    --hairline: #1b2c3126;
   }
 
   .dark {
-    --background: oklch(16.5% 0.008 250);
-    --background-light: oklch(20.2% 0.01 250);
-    --primary: oklch(84.42% 0.14 202);
-    --accent: oklch(84.42% 0.14 202);
-    --error: oklch(65.91% 0.249 13.76);
-    --text: oklch(97% 0.005 90);
-    --text-title: var(--text);
-    --text-body: color-mix(in lab, var(--text) 78%, transparent);
-    --text-light: color-mix(in lab, var(--text) 55%, transparent);
-    --surface: var(--background-light);
-    --border: oklch(97% 0.005 90 / 0.1);
-    --atmosphere-grain: 0.05;
-    --atmosphere-wash-a: 22%;
-    --atmosphere-wash-b: 10%;
-    --atmosphere-wash-warm: oklch(72% 0.09 210);
-  }
-
-  html[data-atmosphere='home'] {
-    --atmosphere-base: 0.9;
-    --atmosphere-span: 0.32;
-  }
-
-  html.dark[data-atmosphere='home'] {
-    --atmosphere-base: 1;
-    --atmosphere-span: 0.62;
-  }
-
-  html[data-atmosphere='page'] {
-    --atmosphere-base: 0.58;
-    --atmosphere-span: 0.18;
-  }
-
-  html,
-  body {
-    color: var(--text-body);
-    background: var(--background);
-    font-family: var(--font-sans), Figtree, system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
-  }
-
-  html,
-  body {
-    transition: background-color var(--duration-m) var(--bezier),
-                color var(--duration-m) var(--bezier);
-  }
-
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: transparent;
+    color-scheme: dark;
+    --paper: #111a24;
+    --surface: #1a2632;
+    --ink: #eef2f0;
+    --body: #bcc8ce;
+    --muted: #92a1aa;
+    --river: #86d4ca;
+    --marigold: #f3b655;
+    --hairline: #eef2f024;
   }
 
   html {
+    scroll-behavior: smooth;
+    scrollbar-color: var(--muted) transparent;
     scrollbar-width: thin;
-    scrollbar-color: transparent transparent;
   }
 
-  html.is-scrolling {
-    scrollbar-color: var(--accent) transparent;
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
 
-  html.is-scrolling::-webkit-scrollbar-thumb {
-    background: var(--accent);
-    border-radius: 4px;
+  body {
+    @apply bg-paper font-sans text-body antialiased;
+    line-height: 1.65;
+    transition: background-color 400ms, color 400ms;
   }
 
-  body > * {
-    transition: filter 380ms cubic-bezier(0.25, 0.1, 0.25, 1);
-  }
-
-  html.lightbox-open body > *:not([role='dialog']) {
-    filter: blur(16px);
-    transform: translateZ(0);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html.lightbox-open body > *:not([role='dialog']) {
-      filter: blur(8px);
-    }
-  }
-
-  html:not(.is-scrolling)::-webkit-scrollbar-thumb {
-    background: transparent;
+  h1, h2, h3 {
+    @apply font-display font-bold text-ink;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
   }
 
   ::selection {
-    background: var(--accent);
-    color: var(--background);
+    background: var(--marigold);
+    color: #1b2c31;
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--river);
     outline-offset: 3px;
-  }
-
-  h1, h2, h3, h4 {
-    color: var(--text-title);
-    font-family: var(--font-display), "Bricolage Grotesque", system-ui, sans-serif;
-    font-weight: 700;
-    line-height: 1.12;
-    letter-spacing: -0.03em;
-  }
-
-  p {
-    line-height: 1.65;
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
+    border-radius: 3px;
   }
 }
 
 @layer components {
-  .section-kicker {
-    @apply font-mono text-[11px] tracking-[0.22em] uppercase text-[var(--accent)] mb-3;
+  .hero-title {
+    font-size: clamp(2.375rem, 1.4rem + 3.6vw, 4rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
   }
 
   .section-title {
-    @apply font-display text-3xl md:text-4xl font-bold text-[var(--text-title)] mb-8;
+    @apply text-3xl md:text-[2.5rem] text-balance;
   }
 
-  .atmosphere {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    overflow: hidden;
+  /* Links wobble when you touch them, like everything else that gets read here. */
+  .text-link {
+    color: var(--river);
+    text-decoration: underline 1.5px;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-underline-offset: 4px;
   }
 
-  .atmosphere-grain {
-    position: absolute;
-    inset: 0;
-    opacity: var(--atmosphere-grain);
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  .text-link:hover,
+  .group:hover .group-link {
+    text-decoration-line: underline;
+    text-decoration-style: wavy;
+    text-decoration-color: var(--marigold);
   }
 
-  .atmosphere-wash {
-    position: absolute;
-    inset: -22%;
-    background:
-      radial-gradient(ellipse 82% 62% at 86% 0%, color-mix(in oklab, var(--accent) var(--atmosphere-wash-a), transparent), transparent 66%),
-      radial-gradient(ellipse 52% 46% at 6% 96%, color-mix(in oklab, var(--atmosphere-wash-warm, var(--accent)) var(--atmosphere-wash-b), transparent), transparent 72%);
-    opacity: calc(var(--atmosphere-base) - var(--atmosphere-scroll) * var(--atmosphere-span));
-  }
-}
-
-@layer utilities {
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border-width: 0;
+  .nav-link {
+    @apply inline-block px-1 py-2 text-[15px] leading-tight text-muted transition-colors hover:text-ink;
   }
 
-  .blog-mark-dot {
-    transform-origin: 9px 9px;
-    animation: blogPulse 2.4s ease-in-out infinite;
+  .nav-link[aria-current] {
+    @apply text-ink;
+    text-decoration: underline wavy var(--marigold) 1.5px;
+    text-underline-offset: 5px;
   }
 
-  @keyframes blogPulse {
-    0%, 100% { opacity: 0.35; transform: scale(0.85); }
-    50% { opacity: 1; transform: scale(1); }
+  /* The line in the hero */
+  .stretch {
+    display: block;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .blog-mark-dot { animation: none; opacity: 1; }
-  }
-}
-
-/* User-driven motion: nothing advances while the reader is idle. */
-@layer components {
-  .quiet-link {
-    background-image: linear-gradient(currentColor, currentColor);
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    background-size: 0% 1px;
-    transition: background-size 220ms ease-out, color 160ms ease-out;
-    padding-bottom: 2px;
-  }
-
-  .quiet-link:hover,
-  .quiet-link:focus-visible {
-    background-size: 100% 1px;
-  }
-
-  .work-steps {
-    border-left: 1px solid var(--border);
-  }
-
-  .work-step {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-height: 44px;
+  .stretch svg {
+    display: block;
     width: 100%;
-    padding: 10px 12px;
-    text-align: left;
-    font-size: 14px;
-    color: var(--text-body);
-    transition: background-color 180ms ease-out, color 180ms ease-out;
+    overflow: visible;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
-  .work-step::before {
-    content: '';
-    position: absolute;
-    left: -1px;
-    top: 8px;
-    bottom: 8px;
-    width: 2px;
-    background: var(--accent);
-    transform: scaleY(0);
-    transition: transform 220ms ease-out;
+  .stretch-line,
+  .stretch-circle {
+    stroke-dasharray: 1;
+    animation: draw 700ms linear backwards;
   }
 
-  .work-step[aria-selected='true'] {
-    color: var(--primary);
-    background: color-mix(in oklab, var(--accent) 7%, transparent);
+  .stretch-line {
+    stroke: var(--river);
+    stroke-width: 2.4;
+    transition: stroke 200ms;
   }
 
-  .work-step[aria-selected='true']::before {
-    transform: scaleY(1);
+  .stretch-circle {
+    stroke: var(--marigold);
+    stroke-width: 3;
+    animation-delay: 2.2s;
+    animation-timing-function: ease-out;
   }
 
-  .work-step:hover,
-  .work-step:focus-visible {
-    color: var(--primary);
-    background: color-mix(in oklab, var(--accent) 7%, transparent);
+  .stretch-label {
+    @apply block px-5 text-center font-hand text-lg text-ink;
   }
 
-  .work-step-number {
-    font-family: var(--font-mono), monospace;
-    font-size: 10px;
-    opacity: 0.7;
+  .stretch:hover .stretch-label {
+    text-decoration: underline wavy var(--marigold) 1.5px;
+    text-underline-offset: 5px;
   }
 
-  .work-step-arrow {
-    margin-left: auto;
-    opacity: 0;
-    transform: translateX(-3px);
-    transition: opacity 180ms ease-out, transform 220ms ease-out;
+  @keyframes draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
   }
 
-  .work-step[aria-selected='true'] .work-step-arrow {
-    opacity: 1;
-    transform: translateX(0);
+  .agent-step {
+    @apply flex w-full gap-3 rounded-md px-3 py-2.5 text-left text-[15px] leading-snug text-ink transition-colors;
+    background: color-mix(in srgb, var(--river) 6%, transparent);
   }
 
-  .work-step-note[aria-hidden='false'] {
-    animation: note-appear 200ms ease-out;
+  .agent-step:hover,
+  .agent-step[aria-pressed='true'] {
+    background: color-mix(in srgb, var(--river) 16%, transparent);
   }
 
+  .agent-step[data-mistake] {
+    background: color-mix(in srgb, var(--marigold) 32%, transparent);
+  }
+
+  /* Photographs are treated as paper prints, whatever the theme. */
   .photo-print {
-    transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 350ms ease-out;
+    display: block;
+    padding: 8px 8px 4px;
+    background: #fdfdfb;
+    box-shadow: 0 1px 2px #0c181c33, 0 8px 22px -10px #0c181c59;
+    transition: rotate 300ms ease-out, transform 300ms ease-out;
   }
 
-  .photo-print:focus-visible {
-    box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+  .photo-print img {
+    display: block;
+    width: 100%;
   }
 
-  .note-arrow {
-    transition: transform 220ms ease-out;
+  .photo-caption {
+    @apply block px-1 py-1.5 font-hand text-[15px] leading-snug;
+    color: #1b2c31;
   }
 
-  .note-link:focus-visible .note-arrow {
-    transform: translate(2px, -2px);
+  @media (hover: hover) {
+    .photo-print:hover { transform: rotate(-1.5deg) scale(1.015); }
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    .photo-print:hover {
-      transform: rotate(-0.6deg) scale(1.008);
-      box-shadow: 0 10px 28px rgb(0 0 0 / 0.14);
-    }
-
-    .note-link:hover .note-arrow {
-      transform: translate(2px, -2px);
-    }
+  .project-sketch {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .photo-print:hover,
-    .note-link .note-arrow,
-    .work-step-arrow {
-      transform: none;
-    }
+  .project-sketch .accent { stroke: var(--marigold); }
 
-    .work-step-note[aria-hidden='false'] {
-      animation: none;
-    }
-  }
-}
-
-@keyframes note-appear {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-/* One notebook bird follows the reader in a reserved margin. */
-@layer components {
-  .bird-rail { position: fixed; z-index: 30; top: 34%; right: 4px; transform: translateY(var(--bird-travel, 0px)); transition: transform 450ms cubic-bezier(.22, 1, .36, 1); }
-  .bird-perch { position: relative; width: 60px; }
-  .bird-button { display: block; width: 60px; height: 60px; border-radius: 50%; color: var(--primary); cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .trail-bird { display: block; width: 100%; height: 100%; overflow: visible; }
-  .bird-button > span { display: block; }
-  .bird-body { transform-origin: 45px 69px; transition: transform 240ms ease-out; }
-  .bird-eyes { transform: translate(var(--bird-eye-x, 0px), var(--bird-eye-y, 0px)); transition: transform 180ms ease-out; }
-  .bird-wing { transform-origin: 33px 45px; }
-  .bird-button:hover .bird-body,
-  .bird-button:focus-visible .bird-body { transform: rotate(-5deg); }
-  .bird-caption { position: absolute; z-index: 1; left: 0; bottom: calc(100% + 4px); width: max-content; max-width: 180px; font-size: 11px; line-height: 1.4; padding: 6px 9px; border: 1px solid var(--border); border-radius: 8px; color: var(--text-body); background: var(--background-light); pointer-events: none; opacity: 0; transition: opacity 180ms ease-out; }
-  .bird-caption[data-speaking='true'] { opacity: 1; }
-  .bird-rail .bird-caption { left: auto; right: 0; }
-  @media (max-width: 1279px) {
-    .bird-perch, .bird-button { width: 44px; }
-    .bird-button { height: 44px; }
-  }
-  @media (min-width: 1280px) {
-    .bird-rail { right: 8px; }
+  .lightbox {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    background: #0b1118f2;
+    color: #eef2f0;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .bird-rail,
-    .bird-eyes,
-    .bird-button:hover .bird-body,
-    .bird-button:focus-visible .bird-body { transform: none; }
+  .lightbox[open] { animation: appear 200ms; }
+
+  .lightbox-button {
+    @apply grid h-12 w-12 place-items-center rounded-full text-[#eef2f0] hover:bg-white/15;
   }
+
+  @keyframes appear {
+    from { opacity: 0; }
+  }
+
+  .footer-ridge-far { fill: color-mix(in srgb, var(--river) 22%, var(--paper)); }
+  .footer-ridge-near { fill: color-mix(in srgb, var(--river) 34%, var(--paper)); }
+  .footer-ground {
+    background: color-mix(in srgb, var(--river) 34%, var(--paper));
+    color: var(--ink);
+  }
+  .footer-ground .text-link { color: var(--ink); }
+
+  .dark .footer-ridge-far { fill: color-mix(in srgb, var(--river) 14%, var(--paper)); }
+  .dark .footer-ridge-near { fill: #0b121a; }
+  .dark .footer-ground { background: #0b121a; }
 }
 
-/* Backpack choreography: reach, open, retrieve, then use the chosen tool once. */
-@layer components {
-  .bird-prop { transform-origin: 55px 57px; }
-  .bird-pack-flap { transform-origin: 14px 39px; }
-  .bird-action .bird-pack-flap { animation: bird-open-pack 1000ms ease-in-out both; }
-  .bird-action .bird-wing { animation: bird-reach 1000ms ease-in-out both; }
-  .bird-action .bird-prop { animation: bird-unpack 1000ms cubic-bezier(.22, 1, .36, 1) both; }
-  .bird-action .bird-body { animation: bird-rummage 1000ms ease-in-out; }
-  .bird-tool { transform-origin: 55px 57px; }
-  .bird-action[data-tool='work'] .bird-tool { animation: bird-inspect 850ms 1000ms ease-in-out; }
-  .bird-action[data-tool='notes'] .bird-tool { animation: bird-read 850ms 1000ms ease-in-out; }
-  .bird-action[data-tool='map'] .bird-tool,
-  .bird-action[data-tool='hello'] .bird-tool { animation: bird-read 850ms 1000ms ease-in-out; }
-  .bird-action[data-tool='contact'] .bird-tool { animation: bird-offer 850ms 1000ms ease-in-out; }
-  .bird-shutter { opacity: 0; animation: bird-snap 600ms 1100ms ease-out; }
-  @media (prefers-reduced-motion: reduce) {
-    .bird-action .bird-pack-flap,
-    .bird-action .bird-wing,
-    .bird-action .bird-prop,
-    .bird-action .bird-body,
-    .bird-action .bird-tool,
-    .bird-shutter { animation: none; }
-  }
-}
-@keyframes bird-open-pack {
-  0%, 15%, 80%, 100% { transform: rotate(0); }
-  30%, 65% { transform: rotate(-65deg); }
-}
-@keyframes bird-reach {
-  0%, 100% { transform: rotate(0); }
-  25%, 45% { transform: rotate(105deg); }
-  70% { transform: rotate(-15deg); }
-}
-@keyframes bird-rummage {
-  0%, 100% { transform: rotate(0); }
-  30%, 50% { transform: rotate(-9deg); }
-  75% { transform: rotate(3deg); }
-}
-@keyframes bird-unpack {
-  0%, 40% { opacity: 0; transform: translate(-32px, -10px) scale(.25); }
-  55% { opacity: 1; transform: translate(-23px, -22px) scale(.6); }
-  78% { opacity: 1; transform: translate(0, -7px) scale(1); }
-  100% { opacity: 1; transform: translate(0, 0) scale(1); }
-}
-@keyframes bird-inspect {
-  0%, 100% { transform: translate(0, 0); }
-  35% { transform: translate(-6px, -9px); }
-  65% { transform: translate(1px, -9px); }
-}
-@keyframes bird-read {
-  0%, 100% { transform: rotate(0); }
-  35% { transform: rotate(-7deg) scaleX(.9); }
-  70% { transform: rotate(4deg); }
-}
-@keyframes bird-offer {
-  0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(6px) rotate(-8deg); }
-}
-@keyframes bird-snap {
-  0%, 100% { opacity: 0; }
-  25%, 50% { opacity: .8; }
-}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 
-/* The wand's spell changes only the bird; page theme timing remains independent. */
-@layer components {
-  .trail-bird[data-bird-theme='light'] {
-    --background: oklch(94.8% 0.018 78);
-    --background-light: oklch(97.2% 0.012 78);
-    --accent: oklch(44% 0.11 198);
-    color: oklch(28% 0.045 205);
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
   }
-  .trail-bird[data-bird-theme='dark'] {
-    --background: oklch(16.5% 0.008 250);
-    --background-light: oklch(20.2% 0.01 250);
-    --accent: oklch(84.42% 0.14 202);
-    color: oklch(84.42% 0.14 202);
-  }
-  .bird-trick-eyes { transform-origin: 50px 32px; }
-  .bird-trick-wing { transform-origin: 33px 45px; }
-  .bird-trick-flap { transform-origin: 21px 39px; }
-  .bird-trick-flourish { opacity: 0; pointer-events: none; }
-  .bird-wand { opacity: 0; transform-origin: 32px 44px; pointer-events: none; }
-  .bird-spell { opacity: 0; pointer-events: none; }
+
+  .photo-print:hover,
+  .bird:is(:hover, :focus-visible) .bird-body { transform: none; }
 }

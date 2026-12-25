@@ -1,70 +1,59 @@
-import type { Metadata } from 'next';
-import { Bricolage_Grotesque, Figtree, IBM_Plex_Mono } from 'next/font/google';
-import { ThemeProvider } from '@/components/ThemeProvider';
+import type { Metadata, Viewport } from 'next';
+import { Bricolage_Grotesque, Figtree, Kalam } from 'next/font/google';
+import { TrailBird } from '@/components/bird/TrailBird';
 import { Footer } from '@/components/Footer';
-import { ClientLayout } from '@/components/ClientLayout';
-import { SITE } from '@/lib/data';
+import { MobileNav } from '@/components/MobileNav';
+import { SideNav } from '@/components/SideNav';
+import { ThemeToggle } from '@/components/ThemeToggle';
+import { SITE } from '@/content/site';
 import './globals.css';
+import './bird.css';
 
-const display = Bricolage_Grotesque({
-  subsets: ['latin'],
-  variable: '--font-display',
-  display: 'swap',
-});
-
-const sans = Figtree({
-  subsets: ['latin'],
-  variable: '--font-sans',
-  display: 'swap',
-});
-
-const mono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-mono',
-  display: 'swap',
-});
+const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-display' });
+const sans = Figtree({ subsets: ['latin'], variable: '--font-sans' });
+const hand = Kalam({ subsets: ['latin'], weight: '400', variable: '--font-hand' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: {
-    default: `${SITE.title} — Founding AI Engineer`,
-    template: `%s · ${SITE.title}`,
-  },
+  title: { default: SITE.title, template: `%s | ${SITE.name}` },
   description: SITE.description,
-  authors: [{ name: SITE.title }],
-  openGraph: {
-    title: `${SITE.title} — Founding AI Engineer`,
-    description: SITE.description,
-    type: 'website',
-    url: SITE.url,
-    images: [{ url: '/og.jpg', width: 1200, height: 630 }],
-  },
+  authors: [{ name: SITE.name, url: SITE.url }],
+  creator: SITE.name,
+  robots: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
 };
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f1f4ee' },
+    { media: '(prefers-color-scheme: dark)', color: '#111a24' },
+  ],
+};
+
+/** Runs before first paint so nobody sees the wrong theme flash by. */
+const APPLY_SAVED_THEME = `try {
+  var saved = localStorage.getItem('theme');
+  var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.classList.toggle('dark', dark);
+} catch (e) {}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${display.variable} ${sans.variable} ${hand.variable}`}>
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              try {
-                const theme = localStorage.getItem('theme') ||
-                  (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-                document.documentElement.classList.toggle('dark', theme === 'dark');
-              } catch (e) {}
-            `,
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: APPLY_SAVED_THEME }} />
       </head>
-      <body className="antialiased">
-        <ThemeProvider>
-          <ClientLayout>
-            <main>{children}</main>
-            <Footer />
-          </ClientLayout>
-        </ThemeProvider>
+      <body>
+        <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-surface focus:p-3">
+          Skip to content
+        </a>
+        <MobileNav />
+        <SideNav />
+        <ThemeToggle className="!fixed right-5 top-6 z-40 !hidden lg:!grid" />
+        <TrailBird />
+        <div className="pt-14 lg:pl-[72px] lg:pr-16 lg:pt-0 xl:pr-[72px]">
+          <main id="content">{children}</main>
+        </div>
+        <Footer />
       </body>
     </html>
   );

@@ -1,10 +1,25 @@
-# Aadarsh Gupta
+# aadarshgupta1412.github.io
 
-Personal site. Next.js 14, static export, GitHub Pages.
+Aadarsh Gupta's site. Next.js 14, exported as static files to GitHub Pages.
 
 ```bash
 pnpm install
-pnpm dev
+pnpm dev         # http://localhost:3000
+pnpm build       # typechecks, then writes ./out
 ```
 
-[aadarshgupta1412.github.io](https://aadarshgupta1412.github.io)
+Pushing to `main` deploys.
+
+## Where things are
+
+| To change | Edit |
+| --- | --- |
+| Projects, notes, jobs, photos, links | `content/` |
+| Titles, descriptions, structured data | `lib/seo.ts` and each page's `metadata` |
+| Colours and shared styles | `app/globals.css` |
+| The bird | `components/bird/` and `app/bird.css` |
+| CV | `public/resume.pdf` |
+
+**Adding a photo:** put a JPG in `public/images/photography/`, run `pnpm images`, then add it to `content/photos.ts`. Keep the original in `assets/`.
+
+Design decisions are in [docs/design.md](docs/design.md).
