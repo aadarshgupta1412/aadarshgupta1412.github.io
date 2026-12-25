@@ -4,9 +4,9 @@
 
 **Colour.** Day comes from the Devprayag photo (green river, pale silt). Night comes from Kuari Pass (blue-black sky, village lights). Marigold marks the thing to look at: a mistake, the current page, a light in the valley.
 
-**Type.** Bricolage Grotesque for headings, Figtree for reading, Kalam for handwritten notes. Handwriting is for captions and labels only.
+**Type.** Figtree for everything you read, bold for headings, with near-normal letter spacing so big text stays easy to read. Kalam for handwritten notes. Handwriting is for captions and labels only.
 
-**Copy.** First person and plain words, with a real detail wherever there is one. Technical terms live on the Experience page.
+**Copy.** First person and plain words, with a real detail wherever there is one. Technical terms live on the Experience page. Recent work comes first and gets the most room.
 
 **Motion.** Content is never hidden waiting for an animation. Nothing slides in. The hero line draws once; everything else answers something the reader did. `prefers-reduced-motion` turns all of it off.
 

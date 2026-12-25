@@ -29,7 +29,7 @@ export default function Home() {
 
       <section data-bird="projects" className="mt-24 md:mt-36" aria-labelledby="work">
         <Container>
-          <h2 id="work" className="section-title mb-14 md:mb-20">Three questions that kept me busy</h2>
+          <h2 id="work" className="section-title mb-14 md:mb-20">The problems I work on</h2>
           <Work />
         </Container>
       </section>

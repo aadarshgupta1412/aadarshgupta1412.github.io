@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import type { Note } from '@/content/notes';
+import type { Note } from '@/content/notes/types';
 import { EDUCATION } from '@/content/experience';
 import { PROFILE, SITE, SOCIAL_LINKS } from '@/content/site';
 
@@ -80,7 +80,9 @@ export function noteSchema(note: Note) {
     headline: note.title,
     description: note.excerpt,
     datePublished: note.date,
+    dateModified: note.updated ?? note.date,
     keywords: note.tags,
+    citation: note.references.map(({ title, url }) => ({ '@type': 'CreativeWork', name: title, url })),
     url: `${SITE.url}/blog/${note.slug}/`,
     image: `${SITE.url}${SHARE_IMAGE.url}`,
     author: { '@type': 'Person', '@id': PERSON_ID, name: SITE.name, url: `${SITE.url}/` },

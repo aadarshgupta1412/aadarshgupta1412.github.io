@@ -18,9 +18,10 @@ export function Hero() {
               something strange, I build the tools that find the moment it went wrong.
             </p>
             <p>
-              Before agents, it was brain waves: I spent my last year at IIT Delhi teaching models to tell sleep from
-              dreams. And on days off, it’s mountains.
+              Before that I was at <TextLink href="https://thena.ai">Thena</TextLink>, putting agents into customer support, where the model turned out to be the easy
+              part. Keeping two of them from grabbing the same ticket was harder.
             </p>
+            <p>It all started with brain waves at IIT Delhi. On days off, it’s mountains.</p>
           </div>
         </div>
 

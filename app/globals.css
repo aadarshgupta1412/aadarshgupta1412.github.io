@@ -48,9 +48,9 @@
   }
 
   h1, h2, h3 {
-    @apply font-display font-bold text-ink;
-    line-height: 1.12;
-    letter-spacing: -0.025em;
+    @apply font-bold text-ink;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
   }
 
   ::selection {
@@ -67,14 +67,13 @@
 
 @layer components {
   .hero-title {
-    font-size: clamp(2.375rem, 1.4rem + 3.6vw, 4rem);
-    font-weight: 800;
-    line-height: 1.02;
-    letter-spacing: -0.04em;
+    font-size: clamp(2.125rem, 1.3rem + 3.1vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
   }
 
   .section-title {
-    @apply text-3xl md:text-[2.5rem] text-balance;
+    @apply text-3xl md:text-4xl text-balance;
   }
 
   /* Links wobble when you touch them, like everything else that gets read here. */
@@ -131,7 +130,7 @@
   .stretch-circle {
     stroke: var(--marigold);
     stroke-width: 3;
-    animation-delay: 2.2s;
+    animation-delay: 700ms;
     animation-timing-function: ease-out;
   }
 

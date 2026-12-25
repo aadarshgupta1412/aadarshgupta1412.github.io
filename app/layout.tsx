@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Bricolage_Grotesque, Figtree, Kalam } from 'next/font/google';
+import { Figtree, Kalam } from 'next/font/google';
 import { TrailBird } from '@/components/bird/TrailBird';
 import { Footer } from '@/components/Footer';
 import { MobileNav } from '@/components/MobileNav';
@@ -9,7 +9,6 @@ import { SITE } from '@/content/site';
 import './globals.css';
 import './bird.css';
 
-const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-display' });
 const sans = Figtree({ subsets: ['latin'], variable: '--font-sans' });
 const hand = Kalam({ subsets: ['latin'], weight: '400', variable: '--font-hand' });
 
@@ -38,7 +37,7 @@ const APPLY_SAVED_THEME = `try {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${display.variable} ${sans.variable} ${hand.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${hand.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: APPLY_SAVED_THEME }} />
       </head>

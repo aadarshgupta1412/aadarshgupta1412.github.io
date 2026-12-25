@@ -60,7 +60,7 @@ function Job({ job }: { job: ExperienceItem }) {
         {job.role}, <TextLink href={job.companyUrl}>{job.company}</TextLink>
       </h3>
       <p className="mt-1.5">{job.summary}</p>
-      <ul className="mt-3 list-disc space-y-2 pl-5 text-[15px] marker:text-marigold">
+      <ul className="mt-3 list-disc space-y-2.5 pl-5 marker:text-marigold">
         {job.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
       </ul>
       <p className="mt-3 text-sm text-muted">{job.tags.join(', ')}</p>

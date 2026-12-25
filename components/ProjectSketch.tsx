@@ -10,6 +10,30 @@ const SKETCHES: Record<ProjectId, ReactNode> = {
       <path d="M40 39c-9 0-14 4-13 8s8 6 16 5 13-4 12-8-9-6-18-5" className="accent" />
     </>
   ),
+  // A magnifier over the code
+  investigators: (
+    <>
+      <path d="M26 20 12 34l14 14M54 20l6 6" />
+      <path d="M46 26c9 0 15 6 15 14s-6 15-15 15-15-6-15-15 6-14 15-14ZM57 51l14 16" className="accent" />
+      <path d="M40 40h12" />
+    </>
+  ),
+  // A pair of scales, one side heavier
+  evals: (
+    <>
+      <path d="M40 12v56M26 69h28M14 28l52-9" />
+      <path d="M14 28 6 49q8 7 17 0Z" className="accent" />
+      <path d="m66 19-9 20q9 7 18 0Z" />
+    </>
+  ),
+  // Two arrows, one ticket: the second gives way
+  workflows: (
+    <>
+      <path d="M44 25h28v8q-6 1-6 7t6 7v8H44v-8q6-1 6-7t-6-7Z" />
+      <path d="M8 26h25m-7-7 7 7-7 7" />
+      <path d="M8 58h12q8 0 8 8v4" className="accent" />
+    </>
+  ),
   // Two speech bubbles
   'support-agents': (
     <>

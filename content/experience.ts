@@ -22,14 +22,20 @@ export const EXPERIENCE: ExperienceItem[] = [
     period: 'Jan 2026 – Present',
     location: 'Bangalore',
     summary:
-      'Observability for AI agents: detections on traces, search across runs, and evals a reviewer can inspect.',
+      'Tools that show teams what their AI agents did, flag where a run went wrong, and help fix it. I look after the AI end to end, from training models to running them.',
     highlights: [
-      'Multi-label detection on agent traces with QLoRA-finetuned LLaMA 3.1 (8B), ~16K curated samples, MLflow on A100s, 0.83–0.91 F1. Served on Azure ML and SageMaker with blue-green rollout and latency SLOs.',
-      'Event-driven FastAPI services on AWS App Runner with Kafka consumers. ML, regex, conditional, and Presidio PII detectors, with batching and graceful degradation.',
-      'Search and interpretability agents over traces (FSM streaming parser, adaptive model routing, sub-2s TTFT). Hybrid BM25 + vector retrieval with RRF on ClickHouse (HNSW); six embedding models × four dimensions for recall vs latency.',
-      'Prompt-template reverse-engineering with FastCDC, Merkle structural diffs, and anchor matching: >90% precision, sub-50ms extract.',
+      'Investigation agents: a harness for long-running work with adaptive parallel workers, durable recovery, cancellation and background delivery. They use MCP tools, including GitHub, to turn a failed trace into a code-ready change, with bounded verification.',
+      'Copilots and search: a Slack agent and in-product copilots over traces, with hybrid BM25 + vector retrieval, RRF fusion, automatic context compaction and source-linked history.',
+      'Evals over traces: LLM-as-judge, agent-as-judge and deterministic code evaluators. Source-attributed map-reduce keeps the final verdict prompt bounded on very long runs.',
+      'Behaviour detection: LLaMA 3.1 (8B) fine-tuned with QLoRA on ~16K curated samples, 0.83–0.91 F1, trained on A100s with MLflow and served on Azure ML and SageMaker.',
+      'Custom detection: a self-service few-shot path with SetFit, covering labelling, versioned datasets, training and deployment on Cloud Run and Azure ML.',
+      'The service underneath: FastAPI and Kafka, with fast rules (regex, PII, conditions) in a separate lane from ML inference. Moved it from App Runner to ECS Fargate, with isolated environments and idempotent replay.',
     ],
-    tags: ['QLoRA', 'LLaMA', 'FastAPI', 'Kafka', 'ClickHouse', 'Azure ML', 'SageMaker'],
+    tags: ['Python', 'FastAPI', 'Kafka', 'Temporal', 'MCP', 'QLoRA', 'SetFit', 'ClickHouse', 'ECS Fargate'],
+    links: [
+      { text: 'How I find where an agent went wrong', url: '/blog/quiet-failures/' },
+      { text: 'How I think about evals', url: '/blog/grading-agents/' },
+    ],
   },
   {
     id: 'thena',
@@ -46,7 +52,7 @@ export const EXPERIENCE: ExperienceItem[] = [
       'Tooling around the agents: MCP server, federated retrieval, web search, NL2SQL, charting, Thena API connectors, evals, guardrails, GitHub Actions, and Sentry.',
     ],
     tags: ['LangGraph', 'RAG', 'MCP', 'FastAPI', 'PostgreSQL', 'Redis'],
-    links: [{ text: 'What I built there, in plain words', url: '/blog/thena-ai-year/' }],
+    links: [{ text: 'That year, in plain words', url: '/blog/thena-ai-year/' }],
   },
   {
     id: 'enphase',
@@ -262,7 +268,7 @@ export const PUBLICATIONS: Publication[] = [
 
 export const SKILLS: Record<string, string[]> = {
   Languages: ['Python', 'TypeScript', 'SQL', 'C/C++'],
-  'ML / AI': ['PyTorch', 'Transformers', 'PEFT', 'QLoRA', 'MLflow', 'LangGraph'],
-  Systems: ['FastAPI', 'Kafka', 'PostgreSQL', 'ClickHouse', 'Redis', 'Next.js'],
-  Cloud: ['AWS SageMaker', 'AWS App Runner', 'Azure ML', 'GCP Vertex', 'Docker'],
+  'ML / AI': ['PyTorch', 'Transformers', 'PEFT', 'QLoRA', 'SetFit', 'MLflow', 'LangGraph', 'MCP'],
+  Systems: ['FastAPI', 'Kafka', 'Temporal', 'PostgreSQL', 'ClickHouse', 'Redis', 'Next.js'],
+  Cloud: ['AWS (ECS Fargate, SageMaker, Bedrock)', 'Azure ML', 'GCP (Vertex AI, Cloud Run)', 'Docker', 'GitHub Actions', 'Grafana', 'Sentry'],
 };

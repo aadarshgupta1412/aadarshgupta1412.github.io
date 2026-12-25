@@ -32,7 +32,7 @@ export function PhotoGallery() {
           <li key={item.id} className="mb-10 break-inside-avoid">
             <button type="button" onClick={() => open(index)} className="group block w-full text-left">
               <PhotoImage photo={item} sizes="(min-width: 640px) 500px, 92vw" eager={index < EAGER_PHOTOS} className="h-auto w-full rounded-sm" />
-              <span className="group-link mt-3 block font-display text-lg font-bold text-ink underline-offset-4">{item.title}</span>
+              <span className="group-link mt-3 block text-lg font-bold text-ink underline-offset-4">{item.title}</span>
               <span className="block">{item.note}</span>
             </button>
           </li>
