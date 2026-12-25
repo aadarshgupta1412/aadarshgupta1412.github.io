@@ -18,6 +18,8 @@ export const metadata: Metadata = {
   description: SITE.description,
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,
+  // Proves to Google Search Console that this site is his. Removing it undoes the verification.
+  verification: { google: 'zoUNsps3YTDHe4wFebSLvJ2t_vH-0-Ccn1y-MdR5rSg' },
   robots: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
 };
 
