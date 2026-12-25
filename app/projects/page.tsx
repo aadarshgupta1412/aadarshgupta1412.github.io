@@ -1,24 +1,18 @@
-import type { Metadata } from 'next';
-import { Container } from '@/components/Container';
-import { ProjectGrid } from '@/components/ProjectGrid';
+import { Page } from '@/components/Page';
+import { ProjectList } from '@/components/ProjectList';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Work',
-};
+export const metadata = pageMetadata({
+  title: 'Work: AI agents, sleep EEG and surgical vision',
+  description:
+    'Projects by Aadarsh Gupta: AI agent observability at Neatlogs, support agents at Thena, sleep staging from EEG at IIT Delhi, and surgical video masking at Medtronic.',
+  path: '/projects/',
+});
 
 export default function ProjectsPage() {
   return (
-    <div className="py-16 md:py-24">
-      <Container>
-        <p className="section-kicker">Work</p>
-        <h1 className="font-display text-4xl md:text-5xl font-bold text-[var(--text-title)] mb-4">
-          Projects
-        </h1>
-        <p className="text-lg text-[var(--text-body)] max-w-2xl mb-12">
-          Agent observability, production support agents, surgical vision, and sleep EEG. Filter by tag.
-        </p>
-        <ProjectGrid />
-      </Container>
-    </div>
+    <Page title="Work" intro="Agents, brains, robots and energy hardware. The common thread is a messy signal and someone who needs a straight answer from it.">
+      <ProjectList />
+    </Page>
   );
 }

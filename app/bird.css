@@ -1,0 +1,170 @@
+/*
+ * The trail bird. On wide screens it walks down a dotted trail in the right
+ * margin; on small ones it walks along the top bar. Either way it marks how far
+ * you've read, and it never sits on top of the content.
+ */
+.trail {
+  --progress: 0;
+  --bird: 40px;
+  position: fixed;
+  z-index: 50;
+  top: 14px;
+  left: 168px;
+  right: 104px;
+  height: var(--bird);
+  container-type: size;
+  pointer-events: none;
+}
+
+.trail-walker {
+  width: var(--bird);
+  transform: translateX(calc(var(--progress) * (100cqw - var(--bird))));
+  transition: transform 300ms ease-out;
+}
+
+.bird {
+  display: block;
+  width: var(--bird);
+  height: var(--bird);
+  color: var(--ink);
+  pointer-events: auto;
+}
+
+.bird-caption {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  width: max-content;
+  max-width: 190px;
+  padding: 4px 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 14px 16px 13px 17px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 15px/1.35 var(--font-hand), cursive;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 180ms;
+}
+
+.bird-caption[data-visible] {
+  opacity: 1;
+}
+
+@media (min-width: 1024px) {
+  .trail {
+    --bird: 60px;
+    top: 104px;
+    bottom: 32px;
+    left: auto;
+    right: 12px;
+    width: var(--bird);
+    height: auto;
+  }
+
+  .trail::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 50%;
+    border-left: 2px dotted var(--muted);
+    opacity: 0.45;
+  }
+
+  .trail-walker {
+    position: relative;
+    transform: translateY(calc(var(--progress) * (100cqh - var(--bird))));
+  }
+
+  .bird-caption {
+    top: 50%;
+    left: auto;
+    right: calc(100% + 4px);
+    transform: translateY(-50%);
+  }
+}
+
+/* Drawing */
+.bird-art {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bird-body {
+  fill: var(--paper);
+  transform-origin: 45px 69px;
+  transition: transform 240ms ease-out;
+}
+
+.bird:is(:hover, :focus-visible) .bird-body { transform: rotate(-5deg); }
+
+.bird-accent { stroke: var(--river); fill: none; }
+.bird-beak { fill: var(--marigold); }
+.bird-pack { fill: var(--surface); }
+.bird-flap { transform-origin: 21px 39px; }
+.bird-wing { transform-origin: 33px 45px; }
+
+.bird-eyes-open {
+  fill: currentColor;
+  stroke: none;
+  transform: translate(var(--gaze-x, 0), var(--gaze-y, 0));
+  transition: transform 180ms ease-out;
+}
+
+/* Unpacking: the flap opens, and the tool for this page comes out of the bag. */
+.bird-tool {
+  transform-origin: 55px 57px;
+  animation: bird-unpack 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes bird-unpack {
+  from { opacity: 0; transform: translate(-32px, -10px) scale(0.25); }
+  45% { opacity: 1; transform: translate(-16px, -18px) scale(0.7); }
+}
+
+/* Napping */
+.bird-eyes-shut,
+.bird-snore {
+  fill: none;
+  opacity: 0;
+  transition: opacity 600ms;
+}
+
+.bird-snore { stroke-width: 1.6; }
+.bird[data-asleep] .bird-eyes-open { opacity: 0; }
+.bird[data-asleep] .bird-eyes-shut { opacity: 1; }
+.bird[data-asleep] .bird-snore { opacity: 0.6; }
+.bird[data-asleep] .bird-body { transform: rotate(4deg) translateY(2px); transition-duration: 900ms; }
+
+/* Casting day and night */
+.bird-wand {
+  opacity: 0;
+  transform-origin: 32px 44px;
+}
+
+.bird[data-casting] .bird-wand { animation: bird-wand 1300ms ease-in-out; }
+.bird[data-casting] .bird-wing { animation: bird-raise 1300ms ease-in-out; }
+.bird[data-casting] .bird-flap { animation: bird-open 1300ms ease-in-out; }
+.bird[data-casting] .bird-tool { visibility: hidden; }
+
+@keyframes bird-wand {
+  0%, 10% { opacity: 0; transform: translate(-13px, 3px) rotate(-65deg); }
+  28% { opacity: 1; transform: rotate(-30deg); }
+  45% { opacity: 1; transform: rotate(25deg); }
+  70% { opacity: 1; transform: rotate(-10deg); }
+  100% { opacity: 0; transform: translate(-13px, 3px) rotate(-65deg); }
+}
+
+@keyframes bird-raise {
+  25% { transform: rotate(115deg); }
+  45%, 70% { transform: rotate(170deg); }
+}
+
+@keyframes bird-open {
+  12%, 85% { transform: scaleY(-0.9); }
+}

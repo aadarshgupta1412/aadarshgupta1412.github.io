@@ -1,88 +1,78 @@
-import Link from 'next/link';
-import { HeroSection } from '@/components/HeroSection';
-import { SelectedWork } from '@/components/SelectedWork';
-import { Container } from '@/components/Container';
-import { BLOG_POSTS, PHOTOGRAPHY } from '@/lib/data';
+import { EmailLink } from '@/components/EmailLink';
+import { Hero } from '@/components/home/Hero';
+import { Work } from '@/components/home/Work';
+import { JsonLd } from '@/components/JsonLd';
+import { NoteList } from '@/components/NoteList';
+import { Container } from '@/components/Page';
+import { PhotoImage } from '@/components/PhotoImage';
+import { TextLink } from '@/components/TextLink';
+import { PHOTOS } from '@/content/photos';
+import { SITE } from '@/content/site';
+import { pageMetadata, personSchema } from '@/lib/seo';
 
-const photographs = ['confluence', 'kuari-night'].map((id) => PHOTOGRAPHY.find((photo) => photo.id === id)!);
+export const metadata = {
+  ...pageMetadata({ title: SITE.title, description: SITE.description, path: '/', type: 'profile' }),
+  title: { absolute: SITE.title },
+};
+
+const PRINTS = [
+  { id: 'nag-tibba', tilt: '-rotate-2' },
+  { id: 'kuari-night', tilt: 'rotate-1 sm:mt-10' },
+  { id: 'confluence', tilt: '-rotate-1 sm:mt-3' },
+];
 
 export default function Home() {
   return (
-    <div>
-      <HeroSection />
+    <>
+      <JsonLd data={personSchema} />
+      <Hero />
 
-      <section className="pb-16 md:pb-24" data-bird-perch="work" aria-labelledby="work-title">
+      <section data-bird="projects" className="mt-24 md:mt-36" aria-labelledby="work">
         <Container>
-          <div className="flex items-end justify-between gap-4 mb-8">
-            <div>
-              <p className="section-kicker">Selected work</p>
-              <h2 id="work-title" className="section-title mb-0">Questions I’ve worked on</h2>
-            </div>
-            <Link href="/projects/" className="text-sm text-[var(--accent)] shrink-0 quiet-link">All work →</Link>
-          </div>
-          <SelectedWork />
-          <Link href="/about/" className="inline-block mt-6 text-sm text-[var(--accent)] quiet-link">More about my path →</Link>
+          <h2 id="work" className="section-title mb-14 md:mb-20">Three questions that kept me busy</h2>
+          <Work />
         </Container>
       </section>
 
-      <section className="py-14 md:py-20 bg-[var(--background-light)]" data-bird-perch="photos" aria-labelledby="photos-title">
+      <section data-bird="photography" className="mt-28 md:mt-40" aria-labelledby="photos">
         <Container>
-          <p className="section-kicker">Away from the screen</p>
-          <div className="flex items-end justify-between gap-4 mb-8">
-            <div>
-              <h2 id="photos-title" className="section-title mb-3">A camera on the trail</h2>
-              <p>Mostly treks, plus a couple of trips.</p>
-            </div>
-            <Link href="/photography/" className="text-sm text-[var(--accent)] shrink-0 quiet-link">All photos →</Link>
-          </div>
-          <div className="grid sm:grid-cols-2 gap-8">
-            {photographs.map((photo) => (
-              <figure key={photo.id}>
-                <Link href="/photography/" className="photo-print block rounded-sm" aria-label={`View photography: ${photo.title}`}>
-                  <img src={photo.src} alt={photo.alt} width={900} height={600} loading="lazy" className="w-full aspect-[3/2] object-cover rounded-sm" />
-                </Link>
-                <figcaption className="mt-4">
-                  <p className="font-display text-lg text-[var(--text-title)]">{photo.title}</p>
-                  <p className="text-sm text-[var(--text-body)] mt-1">{photo.note}</p>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section className="py-16 md:py-24" data-bird-perch="notes" aria-labelledby="notes-title">
-        <Container>
-          <p className="section-kicker">Notes</p>
-          <h2 id="notes-title" className="section-title">From the work</h2>
-          <ul className="divide-y divide-[var(--border)] border-t border-[var(--border)]">
-            {BLOG_POSTS.map((post) => (
-              <li key={post.slug}>
-                <Link href={`/blog/${post.slug}/`} className="note-link grid sm:grid-cols-[100px_1fr_24px] gap-2 sm:gap-6 py-6 group">
-                  <time dateTime={post.date} className="font-mono text-xs text-[var(--text-light)] pt-1">{post.date.slice(0, 7)}</time>
-                  <div>
-                    <h3 className="font-display text-xl group-hover:text-[var(--accent)]">{post.title}</h3>
-                    <p className="text-sm text-[var(--text-body)] mt-2 max-w-2xl">{post.excerpt}</p>
-                  </div>
-                  <span aria-hidden="true" className="note-arrow hidden sm:block text-[var(--accent)]">↗</span>
-                </Link>
-              </li>
-            ))}
+          <h2 id="photos" className="section-title mb-3">And then I go for a walk</h2>
+          <p className="mb-10 max-w-[56ch] text-lg">
+            Mostly treks, plus a couple of trips.{' '}
+            <TextLink href="/photography/">See all the photos</TextLink>
+          </p>
+          <ul className="grid gap-8 sm:grid-cols-3 sm:gap-6">
+            {PRINTS.map(({ id, tilt }) => {
+              const photo = PHOTOS.find((item) => item.id === id)!;
+              return (
+                <li key={id} className={tilt}>
+                  <TextLink href="/photography/" plain className="photo-print">
+                    <PhotoImage photo={photo} sizes="(min-width: 640px) 330px, 90vw" className="aspect-[4/3] object-cover" />
+                    <span className="photo-caption">{photo.title}. {photo.note}</span>
+                  </TextLink>
+                </li>
+              );
+            })}
           </ul>
         </Container>
       </section>
 
-      <section className="pb-16 md:pb-24" data-bird-perch="contact" aria-labelledby="contact-title">
+      <section data-bird="blog" className="mt-28 md:mt-40" aria-labelledby="notes">
         <Container>
-          <div className="border-t border-[var(--border)] pt-9 flex flex-wrap items-center justify-between gap-5">
-            <div>
-              <h2 id="contact-title" className="text-2xl mb-2">Have something in mind?</h2>
-              <p>Agents, research, or a good trail.</p>
-            </div>
-            <Link href="/contact/" className="text-[var(--accent)] quiet-link">Get in touch →</Link>
-          </div>
+          <h2 id="notes" className="section-title mb-8">Things I wrote down</h2>
+          <NoteList headingLevel="h3" />
         </Container>
       </section>
-    </div>
+
+      <section data-bird="contact" className="mt-28 md:mt-40" aria-labelledby="contact">
+        <Container>
+          <h2 id="contact" className="section-title mb-4">Say hello</h2>
+          <p className="max-w-[56ch] text-lg">
+            About agents that misbehave, brains that sleep, or a good trail near Bangalore. I’m at{' '}
+            <EmailLink className="text-link" />.
+          </p>
+        </Container>
+      </section>
+    </>
   );
 }

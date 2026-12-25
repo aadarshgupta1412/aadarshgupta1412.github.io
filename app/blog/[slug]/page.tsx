@@ -1,62 +1,57 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Container } from '@/components/Container';
-import { BlogMark } from '@/components/BlogMark';
-import { ExternalLink } from '@/components/ExternalLink';
-import { BLOG_POSTS } from '@/lib/data';
+import { JsonLd } from '@/components/JsonLd';
+import { Container } from '@/components/Page';
+import { TextLink } from '@/components/TextLink';
+import { NOTES } from '@/content/notes';
+import { formatMonth } from '@/lib/dates';
+import { noteSchema, pageMetadata } from '@/lib/seo';
+
+type Props = { params: { slug: string } };
+
+const findNote = (slug: string) => NOTES.find((note) => note.slug === slug);
 
 export function generateStaticParams() {
-  return BLOG_POSTS.map((p) => ({ slug: p.slug }));
+  return NOTES.map(({ slug }) => ({ slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const post = BLOG_POSTS.find((p) => p.slug === params.slug);
-  if (!post) return { title: 'Note' };
-  return { title: post.title, description: post.excerpt };
+export function generateMetadata({ params }: Props): Metadata {
+  const note = findNote(params.slug);
+  if (!note) return {};
+  return pageMetadata({
+    title: note.title,
+    description: note.excerpt,
+    path: `/blog/${note.slug}/`,
+    type: 'article',
+    publishedTime: note.date,
+  });
 }
 
-export default function BlogPostPage({ params }: { params: { slug: string } }) {
-  const post = BLOG_POSTS.find((p) => p.slug === params.slug);
-  if (!post) notFound();
+export default function NotePage({ params }: Props) {
+  const note = findNote(params.slug);
+  if (!note) notFound();
 
   return (
-    <article className="py-16 md:py-24">
-      <Container narrow>
-        <Link href="/blog/" className="inline-flex items-center gap-2 text-sm text-[var(--text-light)] mb-8 hover:text-[var(--accent)]">
-          <BlogMark />
-          Notes
-        </Link>
-        <p className="font-mono text-xs text-[var(--accent)] mb-3">{post.date}</p>
-        <h1 className="font-display text-4xl md:text-5xl font-bold text-[var(--text-title)] mb-8 leading-tight">
-          {post.title}
-        </h1>
-        <div className="space-y-5 text-lg text-[var(--text-body)] leading-relaxed">
-          {post.body.map((block, i) =>
-            block.type === 'h2' ? (
-              <h2 key={i} className="font-display text-2xl font-bold text-[var(--text-title)] pt-4">
-                {block.text}
-              </h2>
-            ) : (
-              <p key={i}>{block.text}</p>
-            )
-          )}
+    <Container width="narrow" className="pt-14 md:pt-24">
+      <JsonLd data={noteSchema(note)} />
+      <article>
+        <h1 className="mb-4 text-4xl md:text-5xl text-balance">{note.title}</h1>
+        <p className="mb-10 text-muted">
+          <time dateTime={note.date}>{formatMonth(note.date)}</time>, on {note.tags.join(' and ')}
+        </p>
+        <div className="space-y-6 text-lg leading-[1.75]">
+          {note.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
-        {post.links && post.links.length > 0 && (
-          <div className="mt-10 pt-6 border-t border-[var(--border)]">
-            <p className="text-xs uppercase tracking-widest text-[var(--text-light)] mb-3">Links</p>
-            <ul className="flex flex-wrap gap-3">
-              {post.links.map((l) => (
-                <li key={l.url}>
-                  <ExternalLink href={l.url} className="text-[var(--accent)] hover:opacity-100">
-                    {l.text} ↗
-                  </ExternalLink>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </Container>
-    </article>
+
+        <h2 className="mb-2 mt-14 text-xl">If you want more</h2>
+        {note.linksNote && <p className="mb-3">{note.linksNote}</p>}
+        <ul className="flex flex-wrap gap-x-5 gap-y-1">
+          {note.links.map(({ text, url }) => (
+            <li key={url}><TextLink href={url}>{text}</TextLink></li>
+          ))}
+        </ul>
+      </article>
+      <p className="mt-14"><TextLink href="/blog/">All notes</TextLink></p>
+    </Container>
   );
 }
