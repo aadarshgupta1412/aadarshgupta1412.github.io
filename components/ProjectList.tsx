@@ -3,7 +3,7 @@
 import { useRef, useState } from 'react';
 import { PROJECTS, TOPICS, type Project, type Topic } from '@/content/projects';
 import { Icon } from './icons';
-import { ProjectScene } from './ProjectScene';
+import { PencilFilters, ProjectSketch } from './ProjectSketch';
 import { ResourceLinks } from './ResourceLinks';
 
 const TOPIC_NAMES = Object.keys(TOPICS) as Topic[];
@@ -13,7 +13,7 @@ function ProjectEntry({ project, onPickTopic }: { project: Project; onPickTopic:
 
   return (
     <article>
-      <ProjectScene id={id} />
+      <ProjectSketch id={id} />
       <h2 className="mt-5 text-2xl text-balance">{title}</h2>
       <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
         <button type="button" onClick={() => onPickTopic(topic)} aria-label={`${topic}: show all`} className="topic-tag">
@@ -41,6 +41,7 @@ export function ProjectList() {
 
   return (
     <>
+      <PencilFilters />
       <div ref={top} role="group" aria-label="Filter by topic" className="flex scroll-mt-24 flex-wrap gap-2">
         {[undefined, ...TOPIC_NAMES].map((topic) => (
           <button
