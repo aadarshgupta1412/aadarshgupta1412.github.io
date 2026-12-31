@@ -39,7 +39,8 @@ export const maskingTheOr: Note = {
     },
   ],
   links: [
-    { text: 'Report and code', url: 'https://github.com/aadarshgupta1412/Medtronic_internship/' },
+    { text: 'Report', url: 'https://github.com/aadarshgupta1412/Medtronic_internship/blob/main/Presentations/2019EE0451_Technical_Report.pdf' },
+    { text: 'Code', url: 'https://github.com/aadarshgupta1412/Medtronic_internship/' },
     {
       text: 'Letter of recommendation',
       url: 'https://drive.google.com/file/d/1K6I-O4OPIWpBWJfTDMUIqwAMENpbCahA/view?usp=sharing',

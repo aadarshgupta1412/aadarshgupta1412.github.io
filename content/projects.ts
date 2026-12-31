@@ -135,7 +135,7 @@ export const PROJECTS: Project[] = [
         text: 'Slides',
         url: 'https://drive.google.com/file/d/1hWRyexxCHhPFrs9_Ty6T683C5selSqQs/view?usp=sharing',
       },
-      { text: 'The lab', url: 'https://web.iitd.ac.in/~gsaurabhr/team/' },
+      { text: 'Prof. Gandhi’s lab', url: 'https://web.iitd.ac.in/~gsaurabhr/' },
     ],
   },
   {
@@ -148,7 +148,8 @@ export const PROJECTS: Project[] = [
     category: 'Brain & health',
     tags: ['Computer vision', 'Robotics'],
     links: [
-      { text: 'Report', url: 'https://github.com/aadarshgupta1412/Medtronic_internship/' },
+      { text: 'Report', url: 'https://github.com/aadarshgupta1412/Medtronic_internship/blob/main/Presentations/2019EE0451_Technical_Report.pdf' },
+      { text: 'Code', url: 'https://github.com/aadarshgupta1412/Medtronic_internship/' },
       { text: 'My notes on the summer', url: '/blog/masking-the-or/' },
     ],
   },
@@ -168,6 +169,7 @@ export const PROJECTS: Project[] = [
         text: 'Slides',
         url: 'https://drive.google.com/file/d/1uzPiXztPDv-8mYI5ayAbPW8zjBweFH2B/view?usp=share_link',
       },
+      { text: 'Prof. Tapan K. Gandhi', url: 'https://tapankgandhi.com/' },
     ],
   },
   {
@@ -181,6 +183,7 @@ export const PROJECTS: Project[] = [
     tags: ['SVM', 'Ensembles'],
     links: [
       { text: 'Code', url: 'https://github.com/aadarshgupta1412/NEUROHACK2022_Dementia/' },
+      { text: 'Slides', url: 'https://github.com/aadarshgupta1412/NEUROHACK2022_Dementia/blob/main/Presentation-Final.pdf' },
     ],
   },
 ];

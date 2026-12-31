@@ -69,7 +69,7 @@ export const personSchema = {
       'Sleep EEG',
       'Computational neuroscience',
     ],
-    sameAs: SOCIAL_LINKS.filter((link) => link.icon !== 'cv').map((link) => link.url),
+    sameAs: SOCIAL_LINKS.filter((link) => link.icon !== 'document').map((link) => link.url),
   },
 };
 

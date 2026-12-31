@@ -101,7 +101,8 @@ export const EXPERIENCE: ExperienceItem[] = [
     ],
     tags: ['Computer vision', 'Robotics'],
     links: [
-      { text: 'Report', url: 'https://github.com/aadarshgupta1412/Medtronic_internship/' },
+      { text: 'Report', url: 'https://github.com/aadarshgupta1412/Medtronic_internship/blob/main/Presentations/2019EE0451_Technical_Report.pdf' },
+      { text: 'Code', url: 'https://github.com/aadarshgupta1412/Medtronic_internship/' },
       {
         text: 'Letter of recommendation',
         url: 'https://drive.google.com/file/d/1K6I-O4OPIWpBWJfTDMUIqwAMENpbCahA/view?usp=sharing',
@@ -240,7 +241,8 @@ export const PUBLICATIONS: Publication[] = [
     year: '2022',
     authors: ['K V S Manoj Kumar Vadali', 'Sai Gautham Ravipati', 'Aadarsh Gupta'],
     links: [
-      { text: 'Report', url: 'https://github.com/aadarshgupta1412/Medtronic_internship/' },
+      { text: 'Report', url: 'https://github.com/aadarshgupta1412/Medtronic_internship/blob/main/Presentations/2019EE0451_Technical_Report.pdf' },
+      { text: 'Code', url: 'https://github.com/aadarshgupta1412/Medtronic_internship/' },
       {
         text: 'Letter of recommendation',
         url: 'https://drive.google.com/file/d/1K6I-O4OPIWpBWJfTDMUIqwAMENpbCahA/view?usp=sharing',

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { PROJECT_CATEGORIES, PROJECTS, type Project, type ProjectCategory } from '@/content/projects';
 import { ProjectSketch } from './ProjectSketch';
-import { TextLink } from './TextLink';
+import { ResourceLinks } from './ResourceLinks';
 
 function ProjectEntry({ project }: { project: Project }) {
   return (
@@ -14,13 +14,7 @@ function ProjectEntry({ project }: { project: Project }) {
         <p className="mt-1.5 text-sm text-muted">{project.where}, {project.period}</p>
         <p className="mt-3">{project.blurb}</p>
         <p className="mt-3 text-sm text-muted">{project.tags.join(', ')}</p>
-        {project.links.length > 0 && (
-          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
-            {project.links.map(({ text, url }) => (
-              <li key={url}><TextLink href={url}>{text}</TextLink></li>
-            ))}
-          </ul>
-        )}
+        <ResourceLinks links={project.links} />
       </div>
     </article>
   );
