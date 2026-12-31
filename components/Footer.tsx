@@ -1,7 +1,6 @@
-import { SITE, SOCIAL_LINKS } from '@/content/site';
+import { SITE } from '@/content/site';
 import { ridge } from '@/lib/lines';
-import { EmailLink } from './EmailLink';
-import { TextLink } from './TextLink';
+import { SocialLinks } from './SocialLinks';
 
 const closeToEdge = (path: string) => `${path}L1440 200L0 200Z`;
 
@@ -31,17 +30,12 @@ export function Footer() {
       </svg>
 
       <div className="footer-ground">
-        <div className="mx-auto flex max-w-[1080px] flex-col gap-x-8 gap-y-4 px-5 pb-10 pt-6 text-sm sm:flex-row sm:flex-wrap sm:justify-between sm:px-8">
+        <div className="mx-auto flex max-w-[1080px] flex-col gap-x-8 gap-y-3 px-5 pb-10 pt-6 text-sm sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-8">
           <p>
             {SITE.name}, {new Date().getFullYear()}. Bangalore, mostly.
           </p>
           <p className="sm:order-last sm:w-full">I use Google Analytics to see which pages get read.</p>
-          <ul className="flex flex-wrap gap-x-5 gap-y-2">
-            <li><EmailLink className="text-link" /></li>
-            {SOCIAL_LINKS.map(({ name, url }) => (
-              <li key={name}><TextLink href={url}>{name}</TextLink></li>
-            ))}
-          </ul>
+          <SocialLinks withEmail />
         </div>
       </div>
     </footer>

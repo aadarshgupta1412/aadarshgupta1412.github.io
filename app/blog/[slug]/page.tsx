@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { JsonLd } from '@/components/JsonLd';
 import { NoteBody } from '@/components/NoteBody';
 import { Container } from '@/components/Page';
+import { ResourceLinks } from '@/components/ResourceLinks';
 import { TextLink } from '@/components/TextLink';
 import { NOTES, readingMinutes } from '@/content/notes';
 import { formatMonth } from '@/lib/dates';
@@ -45,12 +46,8 @@ export default function NotePage({ params }: Props) {
         <NoteBody sections={note.sections} references={note.references} />
 
         <h2 className="mb-2 mt-14 text-xl">If you want more</h2>
-        {note.linksNote && <p className="mb-3">{note.linksNote}</p>}
-        <ul className="flex flex-wrap gap-x-5 gap-y-1">
-          {note.links.map(({ text, url }) => (
-            <li key={url}><TextLink href={url}>{text}</TextLink></li>
-          ))}
-        </ul>
+        {note.linksNote && <p>{note.linksNote}</p>}
+        <ResourceLinks links={note.links} />
       </article>
       <p className="mt-14"><TextLink href="/blog/">All notes</TextLink></p>
     </Container>

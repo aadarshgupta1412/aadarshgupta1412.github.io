@@ -1,18 +1,18 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ComponentProps } from 'react';
 import { track } from '@/lib/analytics';
+import { assembleEmail } from '@/lib/email';
 
-/** Assembled in the browser so the address never appears in the HTML scrapers read. */
-export function EmailLink({ className }: { className?: string }) {
+/** Shows the address unless given something else to show. Leads to the contact page until the address is ready. */
+export function EmailLink({ children, ...rest }: Omit<ComponentProps<'a'>, 'href' | 'onClick'>) {
   const [address, setAddress] = useState<string>();
 
-  useEffect(() => setAddress(['aadarsh.iitd', 'gmail.com'].join('@')), []);
+  useEffect(() => setAddress(assembleEmail()), []);
 
-  if (!address) return <span className={className}>aadarsh.iitd at gmail dot com</span>;
   return (
-    <a href={`mailto:${address}`} className={className} onClick={() => track('email_click')}>
-      {address}
+    <a href={address ? `mailto:${address}` : '/contact/'} onClick={() => track('email_click')} {...rest}>
+      {children ?? address ?? 'aadarsh.iitd at gmail dot com'}
     </a>
   );
 }

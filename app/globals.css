@@ -101,6 +101,25 @@
     text-underline-offset: 5px;
   }
 
+  /* Icons in the side nav name themselves on hover and focus. */
+  .side-icon {
+    @apply relative grid h-9 w-11 place-items-center text-muted transition-colors hover:text-river;
+  }
+
+  .side-icon::after {
+    content: attr(aria-label);
+    @apply pointer-events-none absolute left-full whitespace-nowrap rounded-md bg-ink px-2 py-1 text-[13px] leading-tight text-paper opacity-0 transition-opacity;
+  }
+
+  .side-icon:is(:hover, :focus-visible)::after { opacity: 1; }
+
+  .copy-button {
+    @apply inline-flex min-h-11 items-center gap-2 rounded-md px-4 text-[15px] text-ink transition-colors;
+    background: color-mix(in srgb, var(--river) 8%, transparent);
+  }
+
+  .copy-button:hover { background: color-mix(in srgb, var(--river) 16%, transparent); }
+
   /* The line in the hero */
   .stretch {
     display: block;
@@ -185,7 +204,9 @@
     .photo-print:hover { transform: rotate(-1.5deg) scale(1.015); }
   }
 
-  .project-sketch {
+  .project-scene {
+    @apply block h-auto w-full rounded-2xl;
+    background: color-mix(in srgb, var(--river) 9%, var(--paper));
     fill: none;
     stroke: var(--ink);
     stroke-width: 2;
@@ -193,7 +214,20 @@
     stroke-linejoin: round;
   }
 
-  .project-sketch .accent { stroke: var(--marigold); }
+  .project-scene .paper { fill: var(--surface); }
+  .project-scene .teal { fill: color-mix(in srgb, var(--river) 38%, var(--surface)); }
+  .project-scene .gold { fill: color-mix(in srgb, var(--marigold) 75%, var(--surface)); }
+  .project-scene .ink { fill: var(--ink); }
+  .project-scene .glass { fill: color-mix(in srgb, var(--surface) 55%, transparent); }
+  .project-scene .gold-line { stroke: var(--marigold); }
+  .project-scene .faint { opacity: 0.45; }
+
+  .topic-tag {
+    @apply inline-flex min-h-7 items-center gap-1.5 rounded-full px-2.5 text-[13px] text-ink transition-colors;
+    background: color-mix(in srgb, var(--river) 10%, transparent);
+  }
+
+  .topic-tag:hover { background: color-mix(in srgb, var(--river) 20%, transparent); }
 
   .lightbox {
     width: 100vw;

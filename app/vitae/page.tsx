@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Page } from '@/components/Page';
+import { ResourceLinks } from '@/components/ResourceLinks';
 import { TextLink } from '@/components/TextLink';
 import {
   AWARDS,
@@ -13,7 +14,6 @@ import {
   type Publication,
 } from '@/content/experience';
 import { PROFILE } from '@/content/site';
-import type { Link } from '@/content/types';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
@@ -42,17 +42,6 @@ function Row({ when, children }: { when: string; children: ReactNode }) {
   );
 }
 
-function Links({ links = [] }: { links?: Link[] }) {
-  if (links.length === 0) return null;
-  return (
-    <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
-      {links.map(({ text, url }) => (
-        <li key={url}><TextLink href={url}>{text}</TextLink></li>
-      ))}
-    </ul>
-  );
-}
-
 function Job({ job }: { job: ExperienceItem }) {
   return (
     <Row when={job.period}>
@@ -64,7 +53,7 @@ function Job({ job }: { job: ExperienceItem }) {
         {job.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
       </ul>
       <p className="mt-3 text-sm text-muted">{job.tags.join(', ')}</p>
-      <Links links={job.links} />
+      <ResourceLinks links={job.links} />
     </Row>
   );
 }
@@ -86,7 +75,7 @@ function PublicationEntry({ publication }: { publication: Publication }) {
         {venue}, {year}
         {note && ` (${note})`}
       </p>
-      <Links links={links} />
+      <ResourceLinks links={links} />
     </Row>
   );
 }
