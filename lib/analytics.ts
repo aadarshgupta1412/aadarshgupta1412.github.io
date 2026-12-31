@@ -6,6 +6,6 @@ declare global {
 }
 
 /** Things worth knowing that Google Analytics doesn't already record by itself. */
-export function track(event: 'email_click' | 'puzzle_solved') {
+export function track(event: 'email_click' | 'email_copy' | 'puzzle_solved') {
   window.gtag?.('event', event);
 }

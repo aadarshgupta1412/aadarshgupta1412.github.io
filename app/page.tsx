@@ -1,3 +1,4 @@
+import { CopyEmail } from '@/components/CopyEmail';
 import { EmailLink } from '@/components/EmailLink';
 import { Hero } from '@/components/home/Hero';
 import { Work } from '@/components/home/Work';
@@ -6,6 +7,7 @@ import { NoteList } from '@/components/NoteList';
 import { Container } from '@/components/Page';
 import { PhotoImage } from '@/components/PhotoImage';
 import { TextLink } from '@/components/TextLink';
+import { SocialLinks } from '@/components/SocialLinks';
 import { PHOTOS } from '@/content/photos';
 import { SITE } from '@/content/site';
 import { pageMetadata, personSchema } from '@/lib/seo';
@@ -68,9 +70,13 @@ export default function Home() {
         <Container>
           <h2 id="contact" className="section-title mb-4">Say hello</h2>
           <p className="max-w-[56ch] text-lg">
-            About agents that misbehave, brains that sleep, or a good trail near Bangalore. I’m at{' '}
-            <EmailLink className="text-link" />.
+            About agents that misbehave, brains that sleep, or a good trail near Bangalore.
           </p>
+          <div className="mb-4 mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <p className="text-xl font-bold sm:text-2xl"><EmailLink className="text-link" /></p>
+            <CopyEmail />
+          </div>
+          <SocialLinks />
         </Container>
       </section>
     </>

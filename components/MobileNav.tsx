@@ -2,7 +2,8 @@
 
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { NAV_ITEMS, PROFILE, SITE } from '@/content/site';
+import { NAV_ITEMS, SITE } from '@/content/site';
+import { SocialLinks } from './SocialLinks';
 import { TextLink } from './TextLink';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -66,10 +67,8 @@ export function MobileNav() {
               </TextLink>
             </li>
           ))}
-          <li className="pt-6">
-            <TextLink href={PROFILE.cv}>Download my CV (PDF)</TextLink>
-          </li>
         </ul>
+        <SocialLinks withEmail className="mt-6 border-t border-hairline py-4" />
       </nav>
     </header>
   );

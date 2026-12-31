@@ -25,8 +25,8 @@ export const NAV_ITEMS = [
 ];
 
 export const SOCIAL_LINKS = [
-  { name: 'CV', url: PROFILE.cv, icon: 'cv' },
-  { name: 'GitHub', url: 'https://github.com/aadarshgupta1412', icon: 'github' },
-  { name: 'LinkedIn', url: 'https://linkedin.com/in/aadarshgupta1412', icon: 'linkedin' },
-  { name: 'Google Scholar', url: 'https://scholar.google.com/citations?user=lfjj5T4AAAAJ', icon: 'scholar' },
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/aadarshgupta1412/', icon: 'linkedin', about: 'Where I’ve worked, and an easy place to message me' },
+  { name: 'GitHub', url: 'https://github.com/aadarshgupta1412', icon: 'github', about: 'Code, including this site' },
+  { name: 'Google Scholar', url: 'https://scholar.google.com/citations?user=lfjj5T4AAAAJ', icon: 'scholar', about: 'The research side' },
+  { name: 'CV', url: PROFILE.cv, icon: 'cv', about: 'All of it in a PDF' },
 ] as const;

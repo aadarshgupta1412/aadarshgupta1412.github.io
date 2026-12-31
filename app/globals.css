@@ -101,6 +101,25 @@
     text-underline-offset: 5px;
   }
 
+  /* Icons in the side nav name themselves on hover and focus. */
+  .side-icon {
+    @apply relative grid h-9 w-11 place-items-center text-muted transition-colors hover:text-river;
+  }
+
+  .side-icon::after {
+    content: attr(aria-label);
+    @apply pointer-events-none absolute left-full whitespace-nowrap rounded-md bg-ink px-2 py-1 text-[13px] leading-tight text-paper opacity-0 transition-opacity;
+  }
+
+  .side-icon:is(:hover, :focus-visible)::after { opacity: 1; }
+
+  .copy-button {
+    @apply inline-flex min-h-11 items-center gap-2 rounded-md px-4 text-[15px] text-ink transition-colors;
+    background: color-mix(in srgb, var(--river) 8%, transparent);
+  }
+
+  .copy-button:hover { background: color-mix(in srgb, var(--river) 16%, transparent); }
+
   /* The line in the hero */
   .stretch {
     display: block;

@@ -2,7 +2,8 @@
 
 import { usePathname } from 'next/navigation';
 import { NAV_ITEMS, SOCIAL_LINKS } from '@/content/site';
-import { SocialIcon } from './icons';
+import { EmailLink } from './EmailLink';
+import { Icon } from './icons';
 import { isCurrentPage } from './MobileNav';
 import { TextLink } from './TextLink';
 
@@ -28,11 +29,16 @@ export function SideNav() {
         ))}
       </ul>
 
-      <ul className="flex flex-col gap-1">
+      <ul className="flex flex-col">
+        <li>
+          <EmailLink aria-label="Email" className="side-icon">
+            <Icon name="email" size={18} />
+          </EmailLink>
+        </li>
         {SOCIAL_LINKS.map(({ name, url, icon }) => (
           <li key={name}>
-            <TextLink href={url} plain aria-label={name} title={name} className="grid h-8 w-8 place-items-center text-muted hover:text-river">
-              <SocialIcon name={icon} size={18} />
+            <TextLink href={url} plain aria-label={name} className="side-icon">
+              <Icon name={icon} size={18} />
             </TextLink>
           </li>
         ))}
