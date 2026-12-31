@@ -204,23 +204,20 @@
     .photo-print:hover { transform: rotate(-1.5deg) scale(1.015); }
   }
 
-  .project-scene {
-    @apply block h-auto w-full rounded-2xl;
-    background: color-mix(in srgb, var(--river) 9%, var(--paper));
+  .project-sketch {
+    @apply block h-auto w-56;
     fill: none;
     stroke: var(--ink);
-    stroke-width: 2;
+    stroke-width: 2.4;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
 
-  .project-scene .paper { fill: var(--surface); }
-  .project-scene .teal { fill: color-mix(in srgb, var(--river) 38%, var(--surface)); }
-  .project-scene .gold { fill: color-mix(in srgb, var(--marigold) 75%, var(--surface)); }
-  .project-scene .ink { fill: var(--ink); }
-  .project-scene .glass { fill: color-mix(in srgb, var(--surface) 55%, transparent); }
-  .project-scene .gold-line { stroke: var(--marigold); }
-  .project-scene .faint { opacity: 0.45; }
+  .project-sketch .teal { fill: color-mix(in srgb, var(--river) 28%, transparent); }
+  .project-sketch .gold { fill: color-mix(in srgb, var(--marigold) 38%, transparent); }
+  .project-sketch .gold-line { stroke: var(--marigold); }
+  .project-sketch .cover { fill: var(--paper); }
+  .project-sketch .light { opacity: 0.5; }
 
   .topic-tag {
     @apply inline-flex min-h-7 items-center gap-1.5 rounded-full px-2.5 text-[13px] text-ink transition-colors;
