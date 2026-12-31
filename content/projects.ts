@@ -9,7 +9,21 @@ export const TOPICS = {
 
 export type Topic = keyof typeof TOPICS;
 
+export type ProjectId =
+  | 'traces'
+  | 'investigators'
+  | 'evals'
+  | 'support-agents'
+  | 'workflows'
+  | 'firmware'
+  | 'llm-judge'
+  | 'brain-states'
+  | 'surgical-vision'
+  | 'covid'
+  | 'dementia';
+
 export type Project = {
+  id: ProjectId;
   title: string;
   where: string;
   period: string;
@@ -21,6 +35,7 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
+    id: 'traces',
     title: 'Finding where an AI agent went wrong',
     where: 'Neatlogs',
     period: '2026',
@@ -34,6 +49,7 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    id: 'investigators',
     title: 'Agents that investigate other agents',
     where: 'Neatlogs',
     period: '2026',
@@ -44,6 +60,7 @@ export const PROJECTS: Project[] = [
     links: [{ text: 'More on this', url: '/blog/quiet-failures/' }],
   },
   {
+    id: 'evals',
     title: 'Judges that show their evidence',
     where: 'Neatlogs',
     period: '2026',
@@ -54,6 +71,7 @@ export const PROJECTS: Project[] = [
     links: [{ text: 'Who grades the grader?', url: '/blog/grading-agents/' }],
   },
   {
+    id: 'support-agents',
     title: 'Agents that answer real support tickets',
     where: 'Thena',
     period: '2025',
@@ -68,6 +86,7 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    id: 'workflows',
     title: 'Keeping two agents off the same ticket',
     where: 'Thena',
     period: '2025',
@@ -78,6 +97,7 @@ export const PROJECTS: Project[] = [
     links: [{ text: 'How we kept it under control', url: '/blog/thena-ai-year/' }],
   },
   {
+    id: 'firmware',
     title: 'Making sense of energy firmware',
     where: 'Enphase Energy',
     period: '2023–24',
@@ -88,6 +108,7 @@ export const PROJECTS: Project[] = [
     links: [],
   },
   {
+    id: 'llm-judge',
     title: 'An LLM that reviews other chatbots',
     where: 'Pi School fellowship',
     period: '2023',
@@ -102,6 +123,7 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    id: 'brain-states',
     title: 'Reading sleep from brain waves',
     where: 'IIT Delhi, B.Tech thesis',
     period: '2022–23',
@@ -122,6 +144,7 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    id: 'surgical-vision',
     title: 'Privacy for surgical video',
     where: 'Medtronic',
     period: '2022',
@@ -136,6 +159,7 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    id: 'covid',
     title: 'Spotting COVID from symptoms alone',
     where: 'IEEE INDICON',
     period: '2021–22',
@@ -154,6 +178,7 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    id: 'dementia',
     title: 'Rating dementia at a hackathon',
     where: 'NEUROHACK',
     period: '2022',

@@ -3,16 +3,18 @@
 import { useRef, useState } from 'react';
 import { PROJECTS, TOPICS, type Project, type Topic } from '@/content/projects';
 import { Icon } from './icons';
+import { ProjectScene } from './ProjectScene';
 import { ResourceLinks } from './ResourceLinks';
 
 const TOPIC_NAMES = Object.keys(TOPICS) as Topic[];
 
 function ProjectEntry({ project, onPickTopic }: { project: Project; onPickTopic: (topic: Topic) => void }) {
-  const { title, where, period, blurb, topic, tags, links } = project;
+  const { id, title, where, period, blurb, topic, tags, links } = project;
 
   return (
     <article>
-      <h2 className="text-2xl text-balance">{title}</h2>
+      <ProjectScene id={id} />
+      <h2 className="mt-5 text-2xl text-balance">{title}</h2>
       <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
         <button type="button" onClick={() => onPickTopic(topic)} aria-label={`${topic}: show all`} className="topic-tag">
           <Icon name={TOPICS[topic].icon} size={14} />
@@ -59,7 +61,7 @@ export function ProjectList() {
       </p>
 
       <div className="grid gap-x-16 gap-y-14 lg:grid-cols-2">
-        {shown.map((project) => <ProjectEntry key={project.title} project={project} onPickTopic={pickFromProject} />)}
+        {shown.map((project) => <ProjectEntry key={project.id} project={project} onPickTopic={pickFromProject} />)}
       </div>
     </>
   );
