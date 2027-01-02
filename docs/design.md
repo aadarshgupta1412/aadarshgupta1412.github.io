@@ -6,9 +6,9 @@
 
 **Type.** Figtree for everything you read, bold for headings, with near-normal letter spacing so big text stays easy to read. Kalam for handwritten notes. Handwriting is for captions and labels only.
 
-**Copy.** First person and plain words, with a real detail wherever there is one. Technical terms live on the Experience page. Recent work comes first and gets the most room.
+**Copy.** First person and plain words, with a real detail wherever there is one (names, numbers, what went badly). Say each thing once. Give teammates credit by name. Avoid slogans, neat threes and “it’s not X, it’s Y”. Technical terms live on the Experience page. Recent work comes first and gets the most room.
 
-**Motion.** Content is never hidden waiting for an animation. Nothing slides in. The hero line draws once; everything else answers something the reader did. `prefers-reduced-motion` turns all of it off.
+**Motion.** Content is never hidden waiting for an animation. Nothing slides in. Photos hold their space with their own average colour while they load. The hero line draws once; everything else answers something the reader did. `prefers-reduced-motion` turns all of it off.
 
 ## The bird
 

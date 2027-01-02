@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
 
 export default function ProjectsPage() {
   return (
-    <Page title="Work" intro="Newest first. These days it’s AI agents, and before that brains, robots and energy hardware. The common thread is a messy signal and someone who needs a straight answer from it.">
+    <Page title="Work" intro="Newest first. Mostly AI agents since 2025. Before that, energy hardware, sleep recordings and a surgical robot.">
       <ProjectList />
     </Page>
   );

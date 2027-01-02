@@ -1,3 +1,4 @@
+import { MEDTRONIC_CODE, MEDTRONIC_LETTER, MEDTRONIC_REPORT } from '../links';
 import type { Note } from './types';
 
 export const maskingTheOr: Note = {
@@ -27,7 +28,7 @@ export const maskingTheOr: Note = {
       paragraphs: [
         'The second problem was HUGO, Medtronic’s surgical robot. Its arms stand around the patient and can get in each other’s way, and the surgeon at the console can’t always see where they all are.',
         'Robotic surgery needs this kind of care. A study of 14 years of reports to the US regulator counted 8,061 device malfunctions across all systems [1].',
-        'I looked at how to track the arms in real time without covering them in sensors, since each one adds cost. No single sensor was enough. Radio ranging gives distances but no shape. A laser scanner gives shape, but only of the nearest surface. So the design combined them. I also built a small working model with a 2D laser scanner that redrew the objects in front of it.',
+        'I looked at how to track the arms in real time without covering them in sensors, since each one adds cost. No single sensor was enough. Radio ranging gives distances but no shape. A laser scanner gives shape, but only of the nearest surface. For the far side we looked at visual mapping, which is how some Roombas find their way round a living room. The design combined all three. I also built a small working model with a 2D laser scanner that redrew the objects in front of it.',
       ],
     },
   ],
@@ -38,12 +39,5 @@ export const maskingTheOr: Note = {
       url: 'https://doi.org/10.1371/journal.pone.0151470',
     },
   ],
-  links: [
-    { text: 'Report', url: 'https://github.com/aadarshgupta1412/Medtronic_internship/blob/main/Presentations/2019EE0451_Technical_Report.pdf' },
-    { text: 'Code', url: 'https://github.com/aadarshgupta1412/Medtronic_internship/' },
-    {
-      text: 'Letter of recommendation',
-      url: 'https://drive.google.com/file/d/1K6I-O4OPIWpBWJfTDMUIqwAMENpbCahA/view?usp=sharing',
-    },
-  ],
+  links: [MEDTRONIC_REPORT, MEDTRONIC_CODE, MEDTRONIC_LETTER],
 };

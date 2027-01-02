@@ -42,7 +42,7 @@
   }
 
   body {
-    @apply bg-paper font-sans text-body antialiased;
+    @apply flex min-h-dvh flex-col bg-paper font-sans text-body antialiased;
     line-height: 1.65;
     transition: background-color 400ms, color 400ms;
   }
@@ -143,7 +143,11 @@
   .stretch-line {
     stroke: var(--river);
     stroke-width: 2.4;
-    transition: stroke 200ms;
+  }
+
+  /* Side by side they draw as one line. Stacked, they start together. */
+  @media (min-width: 768px) {
+    .stretch-line { animation-delay: calc(var(--order) * 700ms); }
   }
 
   .stretch-circle {
@@ -236,6 +240,13 @@
   }
 
   .lightbox[open] { animation: appear 200ms; }
+
+  /* Full size from the start, with the small copy showing until the large one arrives. */
+  .lightbox-photo {
+    width: min(100%, (100dvh - 11rem) * var(--ratio));
+    height: auto;
+    background-size: cover;
+  }
 
   .lightbox-button {
     @apply grid h-12 w-12 place-items-center rounded-full text-[#eef2f0] hover:bg-white/15;

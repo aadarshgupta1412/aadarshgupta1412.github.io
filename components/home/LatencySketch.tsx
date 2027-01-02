@@ -10,7 +10,7 @@ export function LatencySketch() {
           <text x="4" y="80">after</text>
         </g>
       </svg>
-      <figcaption className="mt-3 text-sm text-muted">85% less waiting, from caching, checkpointing and queued retrieval.</figcaption>
+      <figcaption className="mt-3 text-sm text-muted">Drawn to scale. We cached what didn’t change, saved progress between steps, and moved slow lookups into a queue.</figcaption>
     </figure>
   );
 }

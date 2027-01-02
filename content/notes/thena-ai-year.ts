@@ -5,13 +5,13 @@ export const thenaYear: Note = {
   title: 'A year of shipping agents at Thena',
   date: '2026-01-15',
   updated: '2026-12-25',
-  excerpt: 'Memory, speed, and two agents reaching for the same ticket. Why the model was the easy part.',
+  excerpt: 'Memory, speed, and what to do when two agents reach for the same ticket.',
   tags: ['AI agents', 'customer support'],
   sections: [
     {
       paragraphs: [
         'I joined Thena in January 2025 to put AI agents inside a customer support product for businesses. The support already happened in Slack, email and tickets, so the agents had to fit into conversations that real people were in the middle of.',
-        'The model was the easy part. Here’s what wasn’t.',
+        'The model itself was the easy part. Most of the year went into what’s below.',
       ],
     },
     {
@@ -24,7 +24,7 @@ export const thenaYear: Note = {
     {
       heading: 'Two agents, one ticket',
       paragraphs: [
-        'Then the agents started doing things: summarising tickets, updating them, answering the simple ones so a person didn’t have to. This is where it got interesting.',
+        'Then the agents started doing things: summarising tickets, updating them, answering the simple ones so a person didn’t have to. This is where it got tricky.',
         'Say a customer sends a message, an agent starts working, and the customer sends a correction two seconds later. Now two runs are heading for the same ticket, and the first is working from old information. Two ideas kept that under control:',
       ],
       list: [
@@ -49,7 +49,7 @@ export const thenaYear: Note = {
       heading: 'Opening the door to other tools',
       paragraphs: [
         'We also built an MCP server. MCP is an open standard for connecting AI apps to outside data and tools [3], and it meant people could ask about their support tickets from Claude or Raycast without opening Thena at all. Inside the product, the agent’s own toolbox grew to include web search, charts and turning plain questions into database queries.',
-        'My work now starts where that year ended: when an agent does get something wrong, how do you find the exact moment?',
+        'What I work on now follows from that year: when an agent does get something wrong, how do you find the exact step?',
       ],
     },
   ],

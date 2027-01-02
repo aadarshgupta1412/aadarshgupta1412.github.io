@@ -1,3 +1,4 @@
+import { COVID_LINKS, MEDTRONIC_CODE, MEDTRONIC_LETTER, MEDTRONIC_REPORT, PI_SCHOOL_LINKS } from './links';
 import type { Link } from './types';
 
 export type ExperienceItem = {
@@ -81,11 +82,7 @@ export const EXPERIENCE: ExperienceItem[] = [
       'Workshop on prompt engineering; materials are public.',
     ],
     tags: ['LLMs', 'Eval', 'NLP'],
-    links: [
-      { text: 'Code', url: 'https://github.com/aadarshgupta1412/pischool-generative-model/' },
-      { text: 'Workshop', url: 'https://github.com/aadarshgupta1412/pischool-prompt-guide/' },
-      { text: 'Talk', url: 'https://picampus-school.com/pitch-day-pischool-of-ai-session-12/' },
-    ],
+    links: PI_SCHOOL_LINKS,
   },
   {
     id: 'medtronic',
@@ -100,14 +97,7 @@ export const EXPERIENCE: ExperienceItem[] = [
       'Real-time tracking and collision avoidance for the robotic arms.',
     ],
     tags: ['Computer vision', 'Robotics'],
-    links: [
-      { text: 'Report', url: 'https://github.com/aadarshgupta1412/Medtronic_internship/blob/main/Presentations/2019EE0451_Technical_Report.pdf' },
-      { text: 'Code', url: 'https://github.com/aadarshgupta1412/Medtronic_internship/' },
-      {
-        text: 'Letter of recommendation',
-        url: 'https://drive.google.com/file/d/1K6I-O4OPIWpBWJfTDMUIqwAMENpbCahA/view?usp=sharing',
-      },
-    ],
+    links: [MEDTRONIC_REPORT, MEDTRONIC_CODE, MEDTRONIC_LETTER],
   },
 ];
 
@@ -131,7 +121,6 @@ export type AwardItem = {
   title: string;
   detail: string;
   year: string;
-  group: 'fellowship' | 'scholastic';
   href?: string;
 };
 
@@ -140,51 +129,43 @@ export const AWARDS: AwardItem[] = [
     title: 'AI Fellowship, Pi School',
     detail: '1 of 10 fellows. Scholarship, School of AI, Italy.',
     year: '2023',
-    group: 'fellowship',
     href: 'https://picampus-school.com/programme/school-of-artificial-intelligence/',
   },
   {
     title: 'Singapore International Pre-Graduate Award',
     detail: 'Visiting research scholar selection, IHPC, A*STAR.',
     year: '2023',
-    group: 'fellowship',
   },
   {
     title: 'IHFC Project Fellowship',
     detail: 'Scholarship for a project mentored by Addverb Technologies.',
     year: '2022',
-    group: 'fellowship',
     href: 'https://www.ihfc.co.in/',
   },
   {
     title: 'KVPY Fellow',
     detail: 'DST, Govt. of India and IISc Bangalore.',
     year: '2018',
-    group: 'scholastic',
   },
   {
     title: 'NTSE',
     detail: 'National scholarship, NCERT.',
     year: '2017',
-    group: 'scholastic',
   },
   {
     title: 'INChO / NSEC',
     detail: 'Certificate of Merit, top 1%.',
     year: '2018',
-    group: 'scholastic',
   },
   {
     title: 'JEE Advanced',
     detail: 'AIR 467 / ~230,000 shortlisted.',
     year: '2019',
-    group: 'scholastic',
   },
   {
     title: 'JEE Mains',
     detail: 'AIR 498 / 1.2M. 99.963 percentile.',
     year: '2019',
-    group: 'scholastic',
   },
 ];
 
@@ -240,14 +221,7 @@ export const PUBLICATIONS: Publication[] = [
     venue: 'US patent application, Medtronic Inc.',
     year: '2022',
     authors: ['K V S Manoj Kumar Vadali', 'Sai Gautham Ravipati', 'Aadarsh Gupta'],
-    links: [
-      { text: 'Report', url: 'https://github.com/aadarshgupta1412/Medtronic_internship/blob/main/Presentations/2019EE0451_Technical_Report.pdf' },
-      { text: 'Code', url: 'https://github.com/aadarshgupta1412/Medtronic_internship/' },
-      {
-        text: 'Letter of recommendation',
-        url: 'https://drive.google.com/file/d/1K6I-O4OPIWpBWJfTDMUIqwAMENpbCahA/view?usp=sharing',
-      },
-    ],
+    links: [MEDTRONIC_REPORT, MEDTRONIC_CODE, MEDTRONIC_LETTER],
   },
   {
     kind: 'Paper',
@@ -257,14 +231,7 @@ export const PUBLICATIONS: Publication[] = [
     year: '2022',
     authors: ['Aadarsh Gupta*', 'Aastha Valecha*', 'Sapna Mishra', 'Tapan Gandhi'],
     note: '* Equal contribution',
-    links: [
-      { text: 'Paper', url: 'https://ieeexplore.ieee.org/document/10040129/' },
-      { text: 'Code', url: 'https://github.com/aadarshgupta1412/covid-symptoms-classification/' },
-      {
-        text: 'Slides',
-        url: 'https://drive.google.com/file/d/1uzPiXztPDv-8mYI5ayAbPW8zjBweFH2B/view?usp=share_link',
-      },
-    ],
+    links: COVID_LINKS,
   },
 ];
 

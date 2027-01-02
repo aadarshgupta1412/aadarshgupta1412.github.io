@@ -6,6 +6,8 @@ export type Photo = {
   note: string;
   width: number;
   height: number;
+  /** Its average colour, shown while it loads. `pnpm images` prints it. */
+  tint: string;
 };
 
 export const PHOTOS: Photo[] = [
@@ -16,6 +18,7 @@ export const PHOTOS: Photo[] = [
     note: 'Stopped above town for this. Two colours of water.',
     width: 1800,
     height: 1200,
+    tint: '#6f6866',
   },
   {
     id: 'flute',
@@ -24,6 +27,7 @@ export const PHOTOS: Photo[] = [
     note: 'Caught him after the crowd thinned. Sprite bottle still there.',
     width: 1200,
     height: 1800,
+    tint: '#925b2e',
   },
   {
     id: 'kudremukh',
@@ -32,6 +36,7 @@ export const PHOTOS: Photo[] = [
     note: 'The colour is not a filter.',
     width: 1800,
     height: 811,
+    tint: '#79873c',
   },
   {
     id: 'hampi',
@@ -40,6 +45,7 @@ export const PHOTOS: Photo[] = [
     note: 'Lotus Mahal is behind the tree, if you care.',
     width: 1012,
     height: 1800,
+    tint: '#8d7d50',
   },
   {
     id: 'aarti',
@@ -48,14 +54,16 @@ export const PHOTOS: Photo[] = [
     note: 'Phones in the front row.',
     width: 1800,
     height: 1200,
+    tint: '#462921',
   },
   {
     id: 'pondicherry',
     alt: 'Black stone sculpture with a gold sphere, Pondicherry',
     title: 'Pondi',
     note: 'October. No idea who made it.',
-    width: 1800,
-    height: 1350,
+    width: 1350,
+    height: 1800,
+    tint: '#646c47',
   },
   {
     id: 'kuari-night',
@@ -64,6 +72,7 @@ export const PHOTOS: Photo[] = [
     note: 'Long exposure from camp. Village still on.',
     width: 1800,
     height: 1200,
+    tint: '#43464c',
   },
   {
     id: 'nag-tibba',
@@ -72,6 +81,7 @@ export const PHOTOS: Photo[] = [
     note: 'The goat walked in. Jan 2023.',
     width: 1800,
     height: 1350,
+    tint: '#738092',
   },
   {
     id: 'netravati',
@@ -80,5 +90,6 @@ export const PHOTOS: Photo[] = [
     note: 'Overcast. The water barely moved.',
     width: 1800,
     height: 811,
+    tint: '#727c4d',
   },
 ];

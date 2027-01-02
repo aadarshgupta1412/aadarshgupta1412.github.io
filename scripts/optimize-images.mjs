@@ -1,6 +1,6 @@
 /**
- * Turns every JPG/PNG in public/images into three WebP sizes, then removes the
- * source copy. Full-resolution originals live in assets/.
+ * Turns every JPG/PNG in public/images into three WebP sizes, prints its average
+ * colour for content/photos.ts, then removes the source copy. Full-resolution originals live in assets/.
  *
  *   public/images/photography/hampi.jpg -> hampi-640.webp, hampi-1080.webp, hampi-1600.webp
  */
@@ -25,6 +25,9 @@ for (const entry of entries.filter((name) => /\.(jpe?g|png)$/i.test(name))) {
       .toFile(`${base}-${width}.webp`);
     console.log(`${base}-${width}.webp  ${Math.round(size / 1024)} KB`);
   }
+
+  const [red, green, blue] = await sharp(source).resize(1, 1).removeAlpha().raw().toBuffer();
+  console.log(`${base} tint: #${[red, green, blue].map((value) => value.toString(16).padStart(2, '0')).join('')}`);
 
   await unlink(source);
 }

@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
 
 export default function PhotographyPage() {
   return (
-    <Page title="Photos" intro="Mostly treks, plus a couple of trips. Click one to see it properly.">
+    <Page title="Photos" intro="Treks, temples and one flute player. Open any of them to see it properly.">
       <PhotoGallery />
     </Page>
   );

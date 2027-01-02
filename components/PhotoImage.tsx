@@ -20,6 +20,7 @@ export function PhotoImage({ photo, sizes, className, eager = false }: Props) {
       loading={eager ? 'eager' : 'lazy'}
       decoding="async"
       className={className}
+      style={{ backgroundColor: photo.tint }}
     />
   );
 }

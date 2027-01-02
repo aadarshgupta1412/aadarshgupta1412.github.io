@@ -2,9 +2,9 @@
 
 import { usePathname } from 'next/navigation';
 import { NAV_ITEMS, SOCIAL_LINKS } from '@/content/site';
+import { isCurrentPage } from '@/lib/navigation';
 import { EmailLink } from './EmailLink';
 import { Icon } from './icons';
-import { isCurrentPage } from './MobileNav';
 import { TextLink } from './TextLink';
 
 /** Desktop navigation, written up the left margin. */

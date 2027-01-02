@@ -1,3 +1,4 @@
+import { THESIS_LINKS } from '../links';
 import type { Note } from './types';
 
 export const readingSleep: Note = {
@@ -32,14 +33,14 @@ export const readingSleep: Note = {
     {
       heading: 'Awake, except for a moment',
       paragraphs: [
-        'A microsleep is the opposite problem: someone who seems awake drops off for a few seconds. At a desk that’s funny. At the wheel it can be fatal.',
+        'A microsleep is the opposite problem: someone who seems awake drops off for a few seconds. At a desk that’s embarrassing. At the wheel it can kill someone.',
         'Earlier work had detected them from EEG with recurrent networks [5]. I tried an LSTM, a model with a kind of short-term memory, on 36-channel EEG recorded in a driving simulator. It was an early experiment and not a finished detector.',
       ],
     },
     {
       heading: 'What stayed with me',
       paragraphs: [
-        'The shape of the problem: a long recording, a brief moment that matters, and labels that are scarce because the moment is rare. It describes my work on AI agents quite well too.',
+        'You have hours of recording, a few seconds of it matter, and there are hardly any labelled examples because those seconds are so rare. I have the same problem with AI agents now.',
       ],
     },
   ],
@@ -70,8 +71,5 @@ export const readingSleep: Note = {
       url: 'https://doi.org/10.1109/embc.2015.7319215',
     },
   ],
-  links: [
-    { text: 'Thesis', url: 'https://drive.google.com/file/d/18Okc9WLLyHJkzXcqNayY5lLpSSfAILBD/view?usp=sharing' },
-    { text: 'Slides', url: 'https://drive.google.com/file/d/1hWRyexxCHhPFrs9_Ty6T683C5selSqQs/view?usp=sharing' },
-  ],
+  links: THESIS_LINKS,
 };

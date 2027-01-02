@@ -52,7 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SideNav />
         <ThemeToggle className="!fixed right-5 top-6 z-40 !hidden lg:!grid" />
         <TrailBird />
-        <div className="pt-14 lg:pl-[72px] lg:pr-16 lg:pt-0 xl:pr-[72px]">
+        <div className="grow pt-14 lg:pl-[72px] lg:pr-16 lg:pt-0 xl:pr-[72px]">
           <main id="content">{children}</main>
         </div>
         <Footer />

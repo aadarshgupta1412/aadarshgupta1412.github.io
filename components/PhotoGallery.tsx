@@ -1,7 +1,8 @@
 'use client';
 
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { PHOTOS } from '@/content/photos';
+import { Icon } from './icons';
 import { PhotoImage, photoUrl } from './PhotoImage';
 
 const EAGER_PHOTOS = 2;
@@ -52,32 +53,25 @@ export function PhotoGallery() {
             width={photo.width}
             height={photo.height}
             loading="lazy"
-            className="h-auto min-h-0 w-auto max-w-full object-contain"
+            className="lightbox-photo"
+            style={{ '--ratio': photo.width / photo.height, backgroundImage: `url(${photoUrl(photo.id, 640)})` } as CSSProperties}
           />
           <div className="flex shrink-0 items-center gap-4">
             <button type="button" aria-label="Previous photo" onClick={() => step(-1)} className="lightbox-button">
-              <Glyph d="M15 5 8 12l7 7" />
+              <Icon name="previous" size={24} />
             </button>
             <p aria-live="polite" className="min-w-0 text-center font-hand text-lg sm:min-w-80">
               {photo.title}. {photo.note}
             </p>
             <button type="button" aria-label="Next photo" onClick={() => step(1)} className="lightbox-button">
-              <Glyph d="m9 5 7 7-7 7" />
+              <Icon name="next" size={24} />
             </button>
           </div>
           <button type="button" aria-label="Close" onClick={() => lightbox.current?.close()} className="lightbox-button !absolute right-3 top-3">
-            <Glyph d="M6 6l12 12M18 6 6 18" />
+            <Icon name="close" size={24} />
           </button>
         </div>
       </dialog>
     </>
-  );
-}
-
-function Glyph({ d }: { d: string }) {
-  return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d={d} />
-    </svg>
   );
 }

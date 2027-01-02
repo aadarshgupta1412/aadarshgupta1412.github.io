@@ -1,10 +1,11 @@
+import { COVID_LINKS, MEDTRONIC_CODE, MEDTRONIC_REPORT, PI_SCHOOL_LINKS, THESIS_LINKS } from './links';
 import type { Link } from './types';
 
 /** Each topic has one symbol, used on its filter button and on every project under it. */
 export const TOPICS = {
-  Agents: { icon: 'chat', about: 'Building them, watching them, and working out why they failed.' },
-  'Brain & health': { icon: 'pulse', about: 'Sleep, surgery and diagnosis, from my IIT Delhi years.' },
-  Systems: { icon: 'layers', about: 'The parts you only notice when they break.' },
+  Agents: { icon: 'chat', about: 'Some I built, and some I built to check on the others.' },
+  'Brain & health': { icon: 'pulse', about: 'Sleep, surgery and diagnosis, all from my time at IIT Delhi.' },
+  Systems: { icon: 'layers', about: 'Queues, firmware and other things nobody puts in a demo.' },
 } as const;
 
 export type Topic = keyof typeof TOPICS;
@@ -40,7 +41,7 @@ export const PROJECTS: Project[] = [
     where: 'Neatlogs',
     period: '2026',
     blurb:
-      'Agents leave long records of everything they did. I build the detectors that flag the bad moments and the search that finds more like them, even when they’re described in different words.',
+      'An agent leaves a long record of everything it did. I train the models that flag the bad runs, and built the search that finds others like them, even when they’re described in different words.',
     topic: 'Agents',
     tags: ['QLoRA', 'SetFit', 'Kafka', 'ClickHouse'],
     links: [
@@ -54,7 +55,7 @@ export const PROJECTS: Project[] = [
     where: 'Neatlogs',
     period: '2026',
     blurb:
-      'Give one a failed run and it reads the trace, checks the code on GitHub, and comes back with a fix to review. It survives interruptions and keeps going after you close the tab.',
+      'Give it a failed run. It reads the trace, opens the code on GitHub and comes back with a change for you to review. You can close the tab while it works.',
     topic: 'Agents',
     tags: ['Temporal', 'MCP', 'FastAPI'],
     links: [{ text: 'More on this', url: '/blog/quiet-failures/' }],
@@ -65,7 +66,7 @@ export const PROJECTS: Project[] = [
     where: 'Neatlogs',
     period: '2026',
     blurb:
-      'Evaluations for agent runs, graded by code, a model, or another agent. However long the run is, each verdict points back to the step that earned it.',
+      'Scores for agent runs, given by code, by a model or by another agent. Each one points to the step it’s based on, even when the run is far too long for a single prompt.',
     topic: 'Agents',
     tags: ['LLM evaluation', 'Map-reduce'],
     links: [{ text: 'Who grades the grader?', url: '/blog/grading-agents/' }],
@@ -76,7 +77,7 @@ export const PROJECTS: Project[] = [
     where: 'Thena',
     period: '2025',
     blurb:
-      'A chat agent with memory in the first three months, then a copilot, logs of everything the AI did, and an MCP server so you can ask about tickets from Claude.',
+      'The chat agent came first and took under three months. Then a copilot, a log of everything the AI did, and an MCP server so you can ask Claude about your tickets.',
     topic: 'Agents',
     tags: ['LangGraph', 'RAG', 'MCP'],
     links: [
@@ -91,7 +92,7 @@ export const PROJECTS: Project[] = [
     where: 'Thena',
     period: '2025',
     blurb:
-      'Workflows that change tickets on their own, built so that repeats do no harm and outdated runs step aside. Chat latency came down 85% and workflows got 66% faster.',
+      'Ticket summaries, updates and simple replies that happen without a person. If the customer changes their mind halfway through, the older run steps aside. Chat also got 85% faster and workflows 66%.',
     topic: 'Systems',
     tags: ['PostgreSQL', 'Redis', 'Evals'],
     links: [{ text: 'How we kept it under control', url: '/blog/thena-ai-year/' }],
@@ -102,7 +103,7 @@ export const PROJECTS: Project[] = [
     where: 'Enphase Energy',
     period: '2023–24',
     blurb:
-      'Parsers for firmware correction analysis, which improved simulated power performance by 15%, and curve-fitting to estimate control parameters.',
+      'Python parsers for analysing firmware corrections, and curve fitting to estimate control parameters. Simulated power performance went up 15%.',
     topic: 'Systems',
     tags: ['Python', 'SciPy'],
     links: [],
@@ -113,14 +114,10 @@ export const PROJECTS: Project[] = [
     where: 'Pi School fellowship',
     period: '2023',
     blurb:
-      'It reads a business chatbot’s replies and writes the kind of feedback a person would. I was one of ten fellows.',
+      'It opened a company’s website, chatted to the bot there, and wrote the feedback a person might. Three of us built it: Neeraj Rajpurohit, Shubhanshu Saxena and me.',
     topic: 'Agents',
     tags: ['LLMs', 'Evaluation'],
-    links: [
-      { text: 'Code', url: 'https://github.com/aadarshgupta1412/pischool-generative-model/' },
-      { text: 'Workshop', url: 'https://github.com/aadarshgupta1412/pischool-prompt-guide/' },
-      { text: 'Talk', url: 'https://picampus-school.com/pitch-day-pischool-of-ai-session-12/' },
-    ],
+    links: PI_SCHOOL_LINKS,
   },
   {
     id: 'brain-states',
@@ -128,20 +125,10 @@ export const PROJECTS: Project[] = [
     where: 'IIT Delhi, B.Tech thesis',
     period: '2022–23',
     blurb:
-      'Can you tell a lucid dream from ordinary sleep, or catch a microsleep, from brain, eye and muscle signals alone? My thesis with Prof. Saurabh Gandhi at CSND Lab.',
+      'Two awkward cases for a sleep recording: dreams you know are dreams, and naps that last a few seconds. My thesis, with Prof. Saurabh Gandhi at CSND Lab.',
     topic: 'Brain & health',
     tags: ['EEG', 'PyTorch'],
-    links: [
-      {
-        text: 'Thesis',
-        url: 'https://drive.google.com/file/d/18Okc9WLLyHJkzXcqNayY5lLpSSfAILBD/view?usp=sharing',
-      },
-      {
-        text: 'Slides',
-        url: 'https://drive.google.com/file/d/1hWRyexxCHhPFrs9_Ty6T683C5selSqQs/view?usp=sharing',
-      },
-      { text: 'Prof. Gandhi’s lab', url: 'https://web.iitd.ac.in/~gsaurabhr/' },
-    ],
+    links: [...THESIS_LINKS, { text: 'Prof. Gandhi’s lab', url: 'https://web.iitd.ac.in/~gsaurabhr/' }],
   },
   {
     id: 'surgical-vision',
@@ -149,14 +136,10 @@ export const PROJECTS: Project[] = [
     where: 'Medtronic',
     period: '2022',
     blurb:
-      'When a surgical camera leaves the body, it starts filming the room. I worked on masking that live, and on tracking the arms of the HUGO robot. The masking became a US patent application.',
+      'When a surgical camera leaves the body, it starts filming the room. I worked on masking that live, which became part of a US patent application, and on tracking the HUGO robot’s arms so they don’t collide.',
     topic: 'Brain & health',
     tags: ['Computer vision', 'Robotics'],
-    links: [
-      { text: 'Report', url: 'https://github.com/aadarshgupta1412/Medtronic_internship/blob/main/Presentations/2019EE0451_Technical_Report.pdf' },
-      { text: 'Code', url: 'https://github.com/aadarshgupta1412/Medtronic_internship/' },
-      { text: 'My notes on the summer', url: '/blog/masking-the-or/' },
-    ],
+    links: [MEDTRONIC_REPORT, MEDTRONIC_CODE, { text: 'My notes on the summer', url: '/blog/masking-the-or/' }],
   },
   {
     id: 'covid',
@@ -164,18 +147,10 @@ export const PROJECTS: Project[] = [
     where: 'IEEE INDICON',
     period: '2021–22',
     blurb:
-      'Low-resource classifiers trained on public symptom data. 93.36% accuracy after feature reduction. Written with Aastha Valecha, advised by Prof. Tapan K. Gandhi.',
+      'How far can you get with a list of symptoms and a few basic details? We compared classifiers on public data, and the best one got 93.36% right. Written with Aastha Valecha, advised by Prof. Tapan K. Gandhi.',
     topic: 'Brain & health',
     tags: ['Machine learning', 'Healthcare'],
-    links: [
-      { text: 'Paper', url: 'https://ieeexplore.ieee.org/document/10040129/' },
-      { text: 'Code', url: 'https://github.com/aadarshgupta1412/covid-symptoms-classification/' },
-      {
-        text: 'Slides',
-        url: 'https://drive.google.com/file/d/1uzPiXztPDv-8mYI5ayAbPW8zjBweFH2B/view?usp=share_link',
-      },
-      { text: 'Prof. Tapan K. Gandhi', url: 'https://tapankgandhi.com/' },
-    ],
+    links: [...COVID_LINKS, { text: 'Prof. Tapan K. Gandhi', url: 'https://tapankgandhi.com/' }],
   },
   {
     id: 'dementia',
@@ -183,9 +158,9 @@ export const PROJECTS: Project[] = [
     where: 'NEUROHACK',
     period: '2022',
     blurb:
-      'Predicting clinical dementia ratings from the LASI-DAD study of ageing in India. 95.72% test accuracy.',
+      'Seven of us, spread from Delhi to Cardiff, in a team called NaNs. My part was a vote between seven classifiers, which got 78.9%. Maitreyee Wairagkar’s model got 95.72%, so hers was our final answer.',
     topic: 'Brain & health',
-    tags: ['SVM', 'Ensembles'],
+    tags: ['Ensembles', 'LASI-DAD'],
     links: [
       { text: 'Code', url: 'https://github.com/aadarshgupta1412/NEUROHACK2022_Dementia/' },
       { text: 'Slides', url: 'https://github.com/aadarshgupta1412/NEUROHACK2022_Dementia/blob/main/Presentation-Final.pdf' },

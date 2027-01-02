@@ -17,7 +17,7 @@ function toPath(points: Point[]) {
   return 'M' + points.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L');
 }
 
-export type Rhythm = {
+type Rhythm = {
   /** Share of the line this rhythm covers; shares should add up to 1. */
   share: number;
   /** Full waves across its share. */
