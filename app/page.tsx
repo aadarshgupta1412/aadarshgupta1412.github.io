@@ -31,7 +31,7 @@ export default function Home() {
 
       <section data-bird="projects" className="mt-24 md:mt-36" aria-labelledby="work">
         <Container>
-          <h2 id="work" className="section-title mb-14 md:mb-20">The problems I work on</h2>
+          <h2 id="work" className="section-title mb-14 md:mb-20">What I’ve been working on</h2>
           <Work />
         </Container>
       </section>
@@ -40,8 +40,8 @@ export default function Home() {
         <Container>
           <h2 id="photos" className="section-title mb-3">And then I go for a walk</h2>
           <p className="mb-10 max-w-[56ch] text-lg">
-            Mostly treks, plus a couple of trips.{' '}
-            <TextLink href="/photography/">See all the photos</TextLink>
+            Treks in Uttarakhand and Karnataka, mostly.{' '}
+            <TextLink href="/photography/">All the photos</TextLink>
           </p>
           <ul className="grid gap-8 sm:grid-cols-3 sm:gap-6">
             {PRINTS.map(({ id, tilt }) => {
@@ -62,7 +62,8 @@ export default function Home() {
       <section data-bird="blog" className="mt-28 md:mt-40" aria-labelledby="notes">
         <Container>
           <h2 id="notes" className="section-title mb-8">Things I wrote down</h2>
-          <NoteList headingLevel="h3" />
+          <NoteList headingLevel="h3" limit={3} />
+          <p className="mt-6 text-lg"><TextLink href="/blog/">All the notes</TextLink></p>
         </Container>
       </section>
 
@@ -70,7 +71,7 @@ export default function Home() {
         <Container>
           <h2 id="contact" className="section-title mb-4">Say hello</h2>
           <p className="max-w-[56ch] text-lg">
-            About agents that misbehave, brains that sleep, or a good trail near Bangalore.
+            Send me a strange agent run, a question about sleep, or a trail near Bangalore I should walk.
           </p>
           <div className="mb-4 mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
             <p className="text-xl font-bold sm:text-2xl"><EmailLink className="text-link" /></p>

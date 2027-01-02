@@ -15,37 +15,37 @@ const CHAPTERS = [
     when: 'Now',
     title: 'Reading what AI agents did',
     text: [
-      'At Neatlogs I’m the founding AI engineer. Agents leave long, noisy recordings of everything they did, and I build what makes sense of them: models that flag a run going wrong, search that finds others like it, and agents that work out why and suggest a fix.',
-      'Being the founding engineer means I follow a problem all the way. That covers training a model, designing how a judge shows its evidence, and moving the service it runs on.',
+      'I’m the founding AI engineer at Neatlogs. An agent leaves a long record of every call it makes, and I build the models that flag a bad one, the search that finds others like it, and lately agents that read a failed run and suggest the fix.',
+      'So far that has meant everything from fine-tuning LLaMA on A100s to moving the whole service from App Runner to ECS Fargate.',
     ],
   },
   {
     when: '2025',
-    title: 'Agents, with real customers waiting',
+    title: 'Support agents at Thena',
     text: [
-      'I joined Thena and spent the year putting AI agents into customer support: a chat agent with memory, a copilot, an MCP server, and logs that show every action the AI took.',
-      'Chat latency came down 85% along the way. The harder part was making agents safe to leave alone with a customer’s ticket, especially when two of them reached for the same one.',
+      'I started with a chat agent that remembers who it’s talking to. Then a copilot, a log of everything the AI did, and a server that lets you ask Claude about your tickets.',
+      'By the end of the year, chat replies came back 85% faster. The part that took the most care was two agents reaching for the same ticket, each sure it was right.',
     ],
   },
   {
     when: '2023–24',
-    title: 'Closer to the metal',
-    text: ['At Enphase I wrote tools that analysed firmware corrections and estimated control parameters for energy systems.'],
+    title: 'Firmware and curve fitting',
+    text: ['A year and a half at Enphase Energy, writing Python to analyse firmware corrections and estimate control parameters. I also built a test framework that cut the run time by 20%.'],
   },
   {
-    when: '2023',
-    title: 'Teaching a model to grade other models',
-    text: ['As one of ten fellows at Pi School, I worked on an LLM that reviews chatbot replies the way a person would. “Who checks the AI?” is still the question I work on.'],
+    when: 'Spring 2023',
+    title: 'A chatbot that reviewed chatbots',
+    text: ['Pi School took ten fellows. Three of us built something that went to a company’s website, talked to the chatbot there and wrote it a review. I build judges for AI agents now, so I never really left that one.'],
   },
   {
     when: 'Summer 2022',
-    title: 'A robot in the operating room',
-    text: ['At Medtronic in Hyderabad I worked on keeping people in the room private when a surgical camera is filming, which went into a US patent application, and on tracking a surgical robot’s arms so they don’t collide.'],
+    title: 'Cameras and robot arms',
+    text: ['I was at Medtronic in Hyderabad with two problems. One was a surgical camera that keeps filming after it leaves the patient, and that work went into a US patent application. The other was how to stop a surgical robot’s arms bumping into each other.'],
   },
   {
     when: '2019–23',
-    title: 'Delhi, and a detour into brains',
-    text: ['I went to IIT Delhi for electrical engineering and picked up a minor in cognitive and intelligent systems. My thesis ended up being about signals from people rather than circuits: sleep, lucid dreams and microsleeps.'],
+    title: 'Circuits, then sleep',
+    text: ['I went to IIT Delhi for electrical engineering, took a minor in cognitive and intelligent systems, and ended up writing my thesis about lucid dreams. I also helped teach two courses, and ran weekly chemistry sessions for thirty students.'],
   },
 ];
 
@@ -54,7 +54,7 @@ export default function AboutPage() {
     <Page
       width="narrow"
       title="How I got here"
-      intro="Brain waves to AI agents sounds like a big jump. Most of it has been the same job, though: take a long, noisy recording and find the part that matters. Here’s the trail, newest first."
+      intro="I trained as an electrical engineer, and I’ve spent most of the time since reading recordings of things that aren’t circuits. Newest first."
     >
       <ol className="space-y-11">
         {CHAPTERS.map(({ when, title, text }) => (
@@ -70,8 +70,8 @@ export default function AboutPage() {
 
       <h2 className="mb-3 mt-20 text-2xl">Outside work</h2>
       <p className="text-lg">
-        I walk up hills with a camera. <TextLink href="/photography/">The photos</TextLink> are mostly from
-        treks in Uttarakhand and Karnataka.
+        I walk up hills with a camera. Most of <TextLink href="/photography/">the photos</TextLink> are from treks in
+        Uttarakhand and Karnataka. One has a goat in it.
       </p>
 
       <h2 className="mb-3 mt-12 text-2xl">The formal version</h2>

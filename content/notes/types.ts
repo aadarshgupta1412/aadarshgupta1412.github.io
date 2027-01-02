@@ -1,8 +1,8 @@
 import type { Link } from '../types';
 
-export type Reference = { title: string; source: string; url: string };
+type Reference = { title: string; source: string; url: string };
 
-export type NoteSection = {
+type NoteSection = {
   heading?: string;
   /** "[2]" in the text becomes a link to the second reference. */
   paragraphs: string[];

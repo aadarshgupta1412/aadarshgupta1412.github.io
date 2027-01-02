@@ -3,14 +3,11 @@
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { NAV_ITEMS, SITE } from '@/content/site';
+import { isCurrentPage } from '@/lib/navigation';
+import { Icon } from './icons';
 import { SocialLinks } from './SocialLinks';
 import { TextLink } from './TextLink';
 import { ThemeToggle } from './ThemeToggle';
-
-/** True for a section and everything under it, e.g. /blog/ and /blog/reading-sleep/. */
-export function isCurrentPage(pathname: string, href: string) {
-  return `${pathname}/`.startsWith(href);
-}
 
 /** Top bar and full-screen menu for phones and tablets. */
 export function MobileNav() {
@@ -46,9 +43,7 @@ export function MobileNav() {
             aria-label={open ? 'Close menu' : 'Open menu'}
             className="grid h-11 w-11 place-items-center text-ink"
           >
-            <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
-              <path d={open ? 'M6 6 18 18M18 6 6 18' : 'M3 7.5h18M3 16.5h18'} />
-            </svg>
+            <Icon name={open ? 'close' : 'menu'} size={22} />
           </button>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { brainWave, ridge } from '@/lib/lines';
 import { TextLink } from '../TextLink';
 
@@ -27,7 +28,7 @@ const MOUNTAINS = ridge({
 const STRETCHES = [
   { path: AGENT, label: 'an AI agent making a mistake', href: '/blog/quiet-failures/', mistake: true },
   { path: SLEEP, label: 'someone falling asleep', href: '/blog/reading-sleep/' },
-  { path: MOUNTAINS, label: 'a ridge worth the walk', href: '/photography/' },
+  { path: MOUNTAINS, label: 'a ridge, no meaning whatsoever', href: '/photography/' },
 ];
 
 /** The three things Aadarsh reads, drawn as one continuous line. */
@@ -38,7 +39,7 @@ export function OneLine() {
         <li key={href}>
           <TextLink href={href} plain className="stretch group">
             <svg viewBox={`0 0 ${WIDTH} 152`} aria-hidden>
-              <path d={path} pathLength={1} className="stretch-line" style={{ animationDelay: `${index * 0.7}s` }} />
+              <path d={path} pathLength={1} className="stretch-line" style={{ '--order': index } as CSSProperties} />
               {mistake && (
                 <path
                   d="M216 4c-20-3-34 9-31 23 3 13 20 19 36 15 15-4 24-17 17-28-6-9-20-12-33-8"

@@ -13,15 +13,15 @@ export function Hero() {
           </h1>
           <div className="max-w-[56ch] space-y-4 text-lg">
             <p>
-              Right now I’m the founding AI engineer at{' '}
-              <TextLink href={PROFILE.companyUrl}>{PROFILE.company}</TextLink> in Bangalore. When an AI agent does
-              something strange, I build the tools that find the moment it went wrong.
+              I’m the founding AI engineer at <TextLink href={PROFILE.companyUrl}>{PROFILE.company}</TextLink> in
+              Bangalore. AI agents leave long recordings of what they did, and I build the tools that find the step
+              where one went wrong.
             </p>
             <p>
-              Before that I was at <TextLink href="https://thena.ai">Thena</TextLink>, putting agents into customer support, where the model turned out to be the easy
-              part. Keeping two of them from grabbing the same ticket was harder.
+              Before that I spent a year at <TextLink href="https://thena.ai">Thena</TextLink> building customer
+              support agents, and learned how much trouble two of them can cause on one ticket.
             </p>
-            <p>It all started with brain waves at IIT Delhi. On days off, it’s mountains.</p>
+            <p>The squiggles began with sleep recordings at IIT Delhi. The last one below is just a hill I like the look of.</p>
           </div>
         </div>
 

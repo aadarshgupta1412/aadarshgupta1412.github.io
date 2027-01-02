@@ -8,7 +8,7 @@ export default function NotFound() {
   return (
     <Page
       title="Off the trail"
-      intro={<>There’s no page here. The bird has a map, or you can <TextLink href="/">head home</TextLink>.</>}
+      intro={<>There’s no page here. You could <TextLink href="/">head home</TextLink>, or see <TextLink href="/projects/">what I work on</TextLink>.</>}
     >
       {null}
     </Page>

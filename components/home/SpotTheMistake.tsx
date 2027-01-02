@@ -51,11 +51,11 @@ export function SpotTheMistake() {
 
       <p role="status" className="mt-4 min-h-[5rem] text-[15px] sm:min-h-[3.25rem]">
         {picked === undefined ? (
-          'Nothing crashed, and every step says it succeeded.'
+          'As far as the agent is concerned, all five went fine.'
         ) : (
           <>
             {STEPS[picked].verdict}
-            {solved && ' Now imagine a few thousand steps, and no one clicking. That’s my job.'}
+            {solved && ' Real runs are much longer, and nobody is there to click. That’s my job.'}
           </>
         )}
       </p>

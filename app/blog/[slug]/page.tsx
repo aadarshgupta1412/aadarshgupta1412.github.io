@@ -32,6 +32,7 @@ export function generateMetadata({ params }: Props): Metadata {
 export default function NotePage({ params }: Props) {
   const note = findNote(params.slug);
   if (!note) notFound();
+  const next = NOTES[(NOTES.indexOf(note) + 1) % NOTES.length];
 
   return (
     <Container width="narrow" className="pt-14 md:pt-24">
@@ -49,7 +50,15 @@ export default function NotePage({ params }: Props) {
         {note.linksNote && <p>{note.linksNote}</p>}
         <ResourceLinks links={note.links} />
       </article>
-      <p className="mt-14"><TextLink href="/blog/">All notes</TextLink></p>
+
+      <nav aria-label="More notes" className="mt-14 border-t border-hairline pt-6">
+        <TextLink href={`/blog/${next.slug}/`} plain className="group block">
+          <span className="text-sm text-muted">Next note</span>
+          <span className="group-link block text-xl font-bold text-ink underline-offset-4">{next.title}</span>
+          <span className="mt-1 block">{next.excerpt}</span>
+        </TextLink>
+        <p className="mt-6"><TextLink href="/blog/">All notes</TextLink></p>
+      </nav>
     </Container>
   );
 }

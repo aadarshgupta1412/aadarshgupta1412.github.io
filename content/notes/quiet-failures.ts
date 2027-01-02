@@ -4,21 +4,21 @@ export const quietFailures: Note = {
   slug: 'quiet-failures',
   title: 'Most agent failures look like success',
   date: '2026-12-25',
-  excerpt: 'How I go about finding the step where an AI agent went wrong, when nothing crashed and every step is green.',
+  excerpt: 'How I go about finding the step where an AI agent went wrong, when as far as it’s concerned the job got done.',
   tags: ['AI agents', 'observability'],
   sections: [
     {
       paragraphs: [
-        'A crash is easy to find. You get an error, a line number and a bad mood.',
-        'An AI agent can fail much more politely. It picks the wrong order, cancels it, gets a success code back, and tells the customer everything is sorted. Nothing crashed. Every step is green.',
-        'I’m the founding AI engineer at Neatlogs, and finding those failures is what I work on. This is how I think about the problem, and what I’ve built for each part of it.',
+        'A crash is easy to find. You get an error and a line number.',
+        'An AI agent can fail much more politely. It picks the wrong order, cancels it, gets a success code back, and tells the customer everything is sorted. Open the log and it looks like a good day’s work.',
+        'Finding those failures is my job at Neatlogs. Below is how I go about it, and what I’ve built so far.',
       ],
     },
     {
       heading: 'Start with the trace',
       paragraphs: [
-        'A trace is the record of one run: every model call, every tool call and every result, nested in the order they happened. The idea comes from distributed systems [1]. With agents there’s a twist, because a trace can be technically perfect and still describe a terrible decision.',
-        'One group of researchers studied traces from seven multi-agent frameworks and sorted what went wrong into 14 kinds of failure. They fall into three groups: the system was designed badly, the agents misunderstood each other, or nobody checked the work properly [2]. Those aren’t the kind of thing that throws an exception.',
+        'A trace is the record of one run: every model call, every tool call and every result, nested in the order they happened. The idea comes from distributed systems [1]. With agents, a trace can be technically perfect and still describe a terrible decision.',
+        'One group of researchers studied traces from seven multi-agent frameworks and sorted what went wrong into 14 kinds of failure. They fall into three groups: the system was designed badly, the agents misunderstood each other, or nobody checked the work properly [2]. None of those throws an exception.',
       ],
     },
     {
@@ -26,11 +26,11 @@ export const quietFailures: Note = {
       paragraphs: [
         'Nobody can read every run, so the first job is choosing. Some checks are plain rules. Did a card number leak into the output? Did a step take far too long? Those are cheap and quick.',
         'Others need judgement, like noticing that a user is getting frustrated. For those I fine-tuned LLaMA 3.1 8B with QLoRA, which trains a small set of extra weights on top of a compressed model, so it needs much less memory [3]. It learned from about 16,000 curated examples and scores between 0.83 and 0.91 F1, depending on the behaviour.',
-        'Two details matter a lot here:',
+        'Two details:',
       ],
       list: [
         'Rules and models run in separate lanes. A regex shouldn’t queue behind a GPU, so quick results arrive first and the model’s verdict follows.',
-        'A score has to mean something. Modern networks tend to be overconfident, and ours was too. The fix, temperature scaling, is a single number you tune afterwards [4].',
+        'Modern networks tend to be overconfident about their scores, and ours was too. We fixed it with temperature scaling, which is one number you tune after training [4].',
       ],
     },
     {
@@ -59,7 +59,7 @@ export const quietFailures: Note = {
       list: [
         'Read backwards from the bad outcome. The step that did the damage often isn’t the step that made the mistake.',
         'At each step ask what the agent knew at that moment, not what you know now.',
-        'Be suspicious of the word “success”. It usually means the tool ran, not that it was the right tool.',
+        'Don’t trust the word “success”. Usually all it tells you is that the tool ran.',
         'When you find the cause, search for it in other runs before you fix it. One odd run and a pattern need different fixes.',
       ],
     },
